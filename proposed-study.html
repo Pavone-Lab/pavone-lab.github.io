@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposed study: stimulated human organoids — Pavone Lab</title>
+<meta name="description" content="Pre-specified design of the next Pavone Lab study, on human brain organoid recordings from the FinalSpark Neuroplatform, fixed before data access.">
+<meta name="author" content="Lorenzo Pavone">
+<link rel="canonical" href="https://pavone-lab.github.io/proposed-study.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pavone Lab">
+<meta property="og:title" content="Proposed study: stimulated human organoids — Pavone Lab">
+<meta property="og:description" content="Pre-specified design of the next Pavone Lab study, on human brain organoid recordings from the FinalSpark Neuroplatform, fixed before data access.">
+<meta property="og:url" content="https://pavone-lab.github.io/proposed-study.html">
+<meta property="og:image" content="https://pavone-lab.github.io/assets/fig/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/fig/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="4" fill="#0c141d"/>
+<g fill="#56b4e9"><rect x="6" y="7" width="2" height="4"/><rect x="13" y="7" width="2" height="4"/><rect x="22" y="7" width="2" height="4"/>
+<rect x="9" y="13" width="2" height="4"/><rect x="14" y="13" width="2" height="4"/><rect x="15" y="13" width="2" height="4" opacity=".6"/><rect x="18" y="13" width="2" height="4"/>
+<rect x="5" y="19" width="2" height="4"/><rect x="15" y="19" width="2" height="4"/><rect x="16" y="19" width="2" height="4"/><rect x="24" y="19" width="2" height="4"/></g></svg><span class="brand-name">Pavone Lab</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="programme.html">Programme</a>
+      <a href="studies.html">Studies</a>
+      <a href="findings.html">Findings</a>
+      <a href="proposed-study.html" aria-current="page">Proposed study</a>
+      <a href="methods.html">Methods</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="lang-link" href="https://pavone-lab-github-io.translate.goog/proposed-study.html?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es" lang="es">Leer en español</a>
+  </div>
+</header>
+<main id="main">
+<div class="page">
+  <header class="page-head">
+    <p class="kicker">Proposed study</p>
+    <h1>Stimulated human brain organoids as a computing substrate</h1>
+    <p class="lede">The programme's results point to one missing ingredient: human neural tissue recorded while it receives rich, patterned input. This page fixes the design of the study we will run on the FinalSpark Neuroplatform dataset, before we have seen any of the data.</p>
+  </header>
+
+  <div class="callout">
+    <p><strong>Status: design stage, no data analysed.</strong> Access to the dataset has been requested from FinalSpark. It will be used under their licence for non-commercial research, with FinalSpark cited as the data source. No raw recordings or reconstructable portions of the dataset will be published on this site.</p>
+  </div>
+
+  <div class="with-aside">
+    <div class="prose">
+      <h2>Rationale</h2>
+      <p>Two lines of evidence motivate the study. Organoid twins fitted to spontaneous activity reproduce firing statistics but carry almost no information about an imposed input (studies 2 and 5), because the coupling between input and activity had to be assumed. Dissociated rat cultures that do receive stimulation show real nonlinear mixing and short memory, but less than an artificial reservoir (study 4).</p>
+      <p>The FinalSpark Neuroplatform records human brain organoids on multi-electrode arrays and delivers electrical stimulation over long periods (Jordan et al. 2024). This combination of human tissue, stimulation and duration is what the earlier studies lacked. If a biological substrate is going to earn a place in our system, this is the most likely setting.</p>
+
+      <h2>Step 0: input audit</h2>
+      <p>Before any response is inspected, we will audit only the stimulation records: how many distinct patterns exist, how they vary in time and across electrodes, and how many repetitions each pattern has. This rule was adopted after an earlier dataset (DANDI:001336) turned out to vary stimulation only in amplitude between files, which cannot support a response model. If the input lacks the necessary variation, the study stops here and we say so.</p>
+
+      <h2>Questions</h2>
+      <ol>
+        <li><strong>Response model.</strong> Does a twin fitted to the organoids' stimulus responses predict responses to unseen stimuli better than an average-response model and an uncoupled twin, while keeping response amplitude within 20%?</li>
+        <li><strong>Physical reservoir.</strong> Read by the same linear readout used throughout the programme, does organoid activity add information beyond the input on mixing and memory tasks? Does it match or beat a classical artificial reservoir?</li>
+        <li><strong>Module test.</strong> Does adding the organoid component, or its twin, to the reservoir improve few-example learning more than size-matched blocks of noise and of extra artificial reservoir?</li>
+      </ol>
+    </div>
+    <aside>
+      <p><b>Why three questions.</b> Each is a gate for the next. A twin that cannot predict responses is not used as a module, and a substrate that adds nothing beyond its input is not tested in the team.</p>
+      <p><b>Reference.</b> Jordan, F. D., Kutter, M., Comby, J.-M., Brozzi, F. &amp; Kurtys, E. (2024). Open and remotely accessible Neuroplatform for research in wetware computing. <i>Frontiers in Artificial Intelligence</i> 7:1376042. <a href="https://doi.org/10.3389/frai.2024.1376042">doi:10.3389/frai.2024.1376042</a></p>
+    </aside>
+  </div>
+
+  <h2>Design</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>Pre-specified elements</caption>
+      <thead><tr><th>Element</th><th>Specification</th></tr></thead>
+      <tbody>
+        <tr><td>Held-out data</td><td>The final 20% of every recording is never used for fitting or selection. A separate test set (whole organoids or whole recording days) is never used for any decision and is opened at most once.</td></tr>
+        <tr><td>Unit of analysis</td><td>The organoid. Confidence intervals are bootstrapped over organoids, not over trials or electrodes.</td></tr>
+        <tr><td>Comparators</td><td>Untrained random baseline, classical artificial reservoir, conventional network, size-matched noise and reservoir blocks, and a shuffled-stimulus control.</td></tr>
+        <tr><td>Pass criterion</td><td>Written and timestamped after step 0 and before any response is inspected. It will include the minimum effect that counts, set from method checks on simulated organoids.</td></tr>
+        <tr><td>Method checks</td><td>Simulated organoids with known properties, including an adversarial case that changes without the property of interest; sensitivity analysis at the real firing rates; independent review of the criterion; replication on two separate computing environments.</td></tr>
+        <tr><td>Reporting</td><td>The verdict is published whatever it is, including a null result, as a new entry in the <a href="studies.html">study records</a>.</td></tr>
+        <tr><td>Data licence</td><td>FinalSpark cited as the data source; non-commercial use; only derived results and figures are shared, staying well within the licence limit on disclosure of the original dataset.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <h2>What would count as a positive result</h2>
+    <p>A positive result is an organoid component that improves performance on unseen data against size-matched artificial capacity, confirmed once on the held-out test set. After nine studies in which no biological component met that standard, this would be informative regardless of its size. A negative result would also be informative: it would show that the advantage, if one exists, is not visible at the scale of publicly accessible recordings.</p>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <h2>Pavone Lab</h2>
+      <p>Independent research on biological neural dynamics as computational substrates. Buenos Aires, Argentina.</p>
+      <p>Analysis code, pre-registration documents and intermediate results are maintained in a private repository. Researchers interested in collaboration are welcome to get in touch.</p>
+    </div>
+    <div>
+      <h2>Data</h2>
+      <p>All analyses use publicly released datasets, credited to their authors on the <a href="programme.html#data">programme page</a>. No raw data are redistributed on this site.</p>
+    </div>
+    <div>
+      <h2>Cite this site</h2>
+      <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
+      <p>Last updated 7 December 2026.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

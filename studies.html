@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study records — Pavone Lab</title>
+<meta name="description" content="Pre-registered study records of Pavone Lab: question, data, comparison, criterion, result and verdict for each study, including negative results.">
+<meta name="author" content="Lorenzo Pavone">
+<link rel="canonical" href="https://pavone-lab.github.io/studies.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pavone Lab">
+<meta property="og:title" content="Study records — Pavone Lab">
+<meta property="og:description" content="Pre-registered study records of Pavone Lab: question, data, comparison, criterion, result and verdict for each study, including negative results.">
+<meta property="og:url" content="https://pavone-lab.github.io/studies.html">
+<meta property="og:image" content="https://pavone-lab.github.io/assets/fig/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/fig/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="4" fill="#0c141d"/>
+<g fill="#56b4e9"><rect x="6" y="7" width="2" height="4"/><rect x="13" y="7" width="2" height="4"/><rect x="22" y="7" width="2" height="4"/>
+<rect x="9" y="13" width="2" height="4"/><rect x="14" y="13" width="2" height="4"/><rect x="15" y="13" width="2" height="4" opacity=".6"/><rect x="18" y="13" width="2" height="4"/>
+<rect x="5" y="19" width="2" height="4"/><rect x="15" y="19" width="2" height="4"/><rect x="16" y="19" width="2" height="4"/><rect x="24" y="19" width="2" height="4"/></g></svg><span class="brand-name">Pavone Lab</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="programme.html">Programme</a>
+      <a href="studies.html" aria-current="page">Studies</a>
+      <a href="findings.html">Findings</a>
+      <a href="proposed-study.html">Proposed study</a>
+      <a href="methods.html">Methods</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="lang-link" href="https://pavone-lab-github-io.translate.goog/studies.html?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es" lang="es">Leer en español</a>
+  </div>
+</header>
+<main id="main">
+<div class="page">
+  <header class="page-head">
+    <p class="kicker">Study records</p>
+    <h1>Nine pre-registered studies and two pilots</h1>
+    <p class="lede">Each record states the question, the data, what was compared, the criterion fixed before any result was inspected, the result and the verdict. Intervals are 95% bootstrap confidence intervals over the independent unit (culture, retina, session or participant) unless stated otherwise.</p>
+  </header>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Summary of verdicts</caption>
+      <thead><tr><th>Study</th><th>Question</th><th>Source</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#s2">2</a></td><td>Can a digital twin reproduce each source's spontaneous firing?</td><td>Organoids, rat cultures</td><td><span class="v v-pass">Pass</span> for 2 of 4 sources</td></tr>
+        <tr><td><a href="#s3">3</a></td><td>Can a twin predict a culture's response to stimulation?</td><td>Rat cultures, stimulated</td><td><span class="v v-fail">Fail</span></td></tr>
+        <tr><td><a href="#s4">4</a></td><td>Does a living culture work as a physical reservoir?</td><td>Rat cultures, stimulated</td><td><span class="v v-fail">Fail</span> against artificial reservoir</td></tr>
+        <tr><td><a href="#s5">5</a></td><td>Do organoid twins process an input signal?</td><td>Organoids</td><td><span class="v v-fail">Fail</span></td></tr>
+        <tr><td><a href="#s6">6</a></td><td>Do cultures learn to separate hidden sources, and does it help?</td><td>Rat cultures (Isomura)</td><td><span class="v v-fail">Fail</span> on contribution</td></tr>
+        <tr><td><a href="#s7">7</a></td><td>Does the retina adapt its gain, and does that help detect change?</td><td>Marmoset retina</td><td><span class="v v-fail">Fail</span></td></tr>
+        <tr><td><a href="#s8">8</a></td><td>Does cortex habituate to repeated pulses, and do its filters detect change?</td><td>Mouse cortex</td><td><span class="v v-fail">Fail</span></td></tr>
+        <tr><td><a href="#s9">9</a></td><td>Does the brain's surprise response follow a rule with memory?</td><td>Human EEG</td><td><span class="v v-inc">Not confirmed</span></td></tr>
+        <tr><td><a href="#s10">10</a></td><td>Do biological components improve few-example learning?</td><td>Rat cultures, retina</td><td><span class="v v-fail">Fail</span></td></tr>
+        <tr><td><a href="#p1">P1</a></td><td>Do retinal adaptation parameters reduce false alarms in monitoring?</td><td>Marmoset retina</td><td><span class="v v-fail">Fail</span></td></tr>
+        <tr><td><a href="#p2">P2</a></td><td>Can a retina teach a vision model robustness to lighting?</td><td>Marmoset retina</td><td><span class="v v-not">Not run</span> (method check failed)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small prose">Study numbering follows the internal programme log; study 1 was data acquisition and curation. Verdicts: <span class="v v-pass">Pass</span> met the pre-registered criterion. <span class="v v-fail">Fail</span> did not. <span class="v v-inc">Not confirmed</span> the effect was neither confirmed nor excluded. <span class="v v-not">Not run</span> the study stopped at a pre-registered checkpoint.</p>
+
+  <article class="study" id="s2">
+    <div class="study-head"><span class="study-id">Study 2</span><h3>Digital twins of spontaneous activity</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Can a generative model fitted to each source reproduce its spontaneous firing statistics on unseen data?</dd>
+      <dt>Data</dt><dd>14 human organoid recordings, 14 mouse organoid recordings (DANDI:001603), 129 rat culture recordings (DANDI:002020) and 30 stimulated rat recordings (DANDI:001611). The final 20% of every recording was held out.</dd>
+      <dt>Comparison</dt><dd>Fitted twin against a random-firing baseline with the same mean rate.</dd>
+      <dt>Criterion</dt><dd>Median relative error of 20% or less on all five descriptors: firing rate, irregularity (CV), bursts per minute, burst duration and fraction of spikes in bursts.</dd>
+      <dt>Result</dt><dd>Human organoids: 12%, 5%, 14%, 15%, 8%. Mouse organoids: 10%, 10%, 2%, 5%, 6%. Rat spontaneous: 13%, 12%, 22%, 26%, 7%. The random baseline misses burst structure entirely (100% error). Per recording, only 29% (human) and 43% (mouse) have all five descriptors within tolerance.</dd>
+      <dt>Verdict</dt><dd><span class="v v-pass">Pass</span> for human and mouse organoids; fail for both rat sources. The twins imitate. Whether they compute is tested in study 5.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s3">
+    <div class="study-head"><span class="study-id">Study 3</span><h3>Predicting the response to stimulation</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Does a twin with inter-electrode coupling estimated from recordings predict a culture's response to electrical stimulation better than a twin without coupling?</dd>
+      <dt>Data</dt><dd>DANDI:001611: 85 sessions from 9 cultures, 3,316 stimuli in validation.</dd>
+      <dt>Comparison</dt><dd>Blind model, average response, uncoupled twin, twin with shuffled coupling, linear rule and a conventional network. Two independent attempts.</dd>
+      <dt>Criterion</dt><dd>Beat all mandatory comparators, including the uncoupled twin, and keep the predicted response amplitude within 20% of the real one.</dd>
+      <dt>Result</dt><dd>Against the uncoupled twin: +0.9% (−2.8 to +4.3) in the first attempt and −3.7% (−8.9 to +0.4) in the second. Amplitude error 48% and 47%. Coupling reassigned at random performed as well as the estimated coupling.</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span>. The held-out test was not opened. Data finding: a median of 89% of detected events per session fell within 10 ms of a pulse, which indicates a stimulation artefact. It was masked in all later analyses.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s4">
+    <div class="study-head"><span class="study-id">Study 4</span><h3>A living culture as a physical reservoir</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Does the stimulated culture itself (without a model) transform its input in a way a linear readout can exploit?</dd>
+      <dt>Data</dt><dd>DANDI:001611: 85 sessions, 9 cultures, 4,127 stimuli in the held-out test, opened once.</dd>
+      <dt>Comparison</dt><dd>Direct input, pre-stimulus activity, classical artificial reservoir and a conventional network, on three tasks: copy, nonlinear mixing and one-second memory.</dd>
+      <dt>Criterion</dt><dd>Contribution beyond the direct input, then performance against the artificial comparators.</dd>
+      <dt>Result</dt><dd>Culture AUC: copy 0.908, mixing 0.904, memory 0.604. Artificial reservoir: 1.000, 1.000, 1.000. Beyond the direct input, the culture adds +0.315 in mixing (9 of 9 cultures) and +0.125 in memory (8 of 9). Against the reservoir it scores −0.096 in mixing and −0.396 in memory.</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span> against the artificial reservoir. The culture does real computation, but less than an artificial reservoir does. Caveat: most of the mixing signal falls in the 20–60 ms window next to the stimulation artefact; the memory effect does not depend on that window.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s5">
+    <div class="study-head"><span class="study-id">Study 5</span><h3>Do organoid twins process input?</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>When an input signal drives the organoid twins of study 2, do they detect changes in it?</dd>
+      <dt>Data</dt><dd>Twins of 14 human and 9 mouse organoid recordings (DANDI:001603); synthetic change-detection series.</dd>
+      <dt>Comparison</dt><dd>Random baseline, the same twin with its rhythm flattened (non-biological version), artificial reservoir, conventional network and a hand-designed rule. Two input-coupling mechanisms.</dd>
+      <dt>Criterion</dt><dd>Outperform random and the flattened twin.</dd>
+      <dt>Result</dt><dd>All four combinations between 0.485 and 0.509 AUC (chance 0.5), against 0.679 for the hand-designed rule. Memory capacity of 0.08 to 0.84 steps, against 15.4 to 24.7 for a same-size artificial reservoir.</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span>. The twins carry almost no information about their input. Because the input coupling had to be assumed (the recordings are spontaneous), this does not show that real organoids cannot process input. That question needs stimulated organoid data.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s6">
+    <div class="study-head"><span class="study-id">Study 6</span><h3>Learning to separate hidden sources</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Do cultured networks learn, over 100 sessions, to separate two hidden sources mixed in their stimulation, and is the result useful?</dd>
+      <dt>Data</dt><dd>Isomura et al. 2023. The held-out test was 12 cultures with stimulus sequences never seen in training or validation, opened once.</dd>
+      <dt>Comparison</dt><dd>Shuffled sources, FastICA applied directly to the input, and a fixed artificial reservoir.</dd>
+      <dt>Criterion</dt><dd>Separation above chance; improvement of at least 0.02 from early to late sessions; separation better than the comparators.</dd>
+      <dt>Result</dt><dd>Separation score 0.756 against 0.028 for shuffled sources. Late minus early: +0.046 (+0.006 to +0.107), 10 of 12 cultures. Against FastICA on the input: −0.215. Against the fixed reservoir: −0.188. A Hebbian model of the learning failed validation.</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span> on contribution. Cultures separate and learn, but less well than the classical methods. Caveat: the learning effect is carried mostly by one culture (median change +0.009).</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s7">
+    <div class="study-head"><span class="study-id">Study 7</span><h3>Retinal gain control and change detection</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Does the retina adjust its gain to recent stimulus contrast, and does a bank of model cells with the measured adaptation detect changes in time series?</dd>
+      <dt>Data</dt><dd>Marmoset retina: 2 development retinas, 2 test retinas (separate recording dates), white-noise checkerboard.</dd>
+      <dt>Comparison</dt><dd>A model without adaptation and a control using future instead of past stimulus energy. For detection: multiscale statistics, hand-designed rule, CUSUM, artificial reservoir, conventional network, and the same bank with hand-set or shuffled adaptation.</dd>
+      <dt>Criterion</dt><dd>Gain improvement of at least 0.006 in correlation (half the effect recovered in simulated adapting retinas); detection better than classical methods on 200 series.</dd>
+      <dt>Result</dt><dd>Test retina: +0.0060 (+0.0050 to +0.0069), 78 of 83 cells improving, against a threshold of 0.006. The second test retina could not be measured (its repeated responses do not replicate between trials). Detection: 0.534 AUC against 0.674 for multiscale statistics (−0.140).</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span>. A real but fast and weak adaptation fell short of the threshold by 0.00005. The threshold was not moved after seeing the result. The checkerboard has constant contrast, so slow adaptation could not be tested here. See <a href="findings.html">Findings</a>.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s8">
+    <div class="study-head"><span class="study-id">Study 8</span><h3>Cortical habituation to electrical pulses</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Does mouse visual cortex reduce its response across trains of identical pulses, and do its measured temporal filters detect changes?</dd>
+      <dt>Data</dt><dd>DANDI:000774: 4 development sessions (2023) and 6 test sessions.</dd>
+      <dt>Comparison</dt><dd>Memoryless model and a slow-trend control; for detection, the same comparators as study 7 plus hand-designed and shuffled filters.</dd>
+      <dt>Criterion</dt><dd>Improvement of at least 0.36 millinats per spike over the memoryless model, robust to the trend control.</dd>
+      <dt>Result</dt><dd>No habituation in the three measurable development sessions: the first-to-late pulse response ratio was 0.89, 0.95 and 1.01. A sensitivity analysis shows that a 29% drop with a 16 s time constant would have been detected in two of the three sessions; weaker or slower effects would not. Filter bank: 0.504 AUC, at chance, like its hand-made equivalent.</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span>. The test sessions could not be measured. Our criterion demanded a fixed spike count that those shorter sessions cannot reach, a design error we report as such.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s9">
+    <div class="study-head"><span class="study-id">Study 9</span><h3>A memory rule behind the brain's surprise response</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Does the late EEG response to rare auditory patterns scale with a surprise computed from recent history, and could that rule improve change detection?</dd>
+      <dt>Data</dt><dd>OpenNeuro ds005429, local–global paradigm: odd-numbered participants for development, even-numbered for the test.</dd>
+      <dt>Comparison</dt><dd>Category-only model with block, fatigue and carry-over controls.</dd>
+      <dt>Criterion</dt><dd>Positive history effect after all controls, in both groups.</dd>
+      <dt>Result</dt><dd>The late response to rare patterns is clear and replicates: +17.5 (+8.4 to +26.4) and +17.4 (+10.3 to +24.4). After controls the history effect is +3.55 (−0.77 to +7.43) and +3.03 (−0.04 to +5.38), same sign in 12 of 14 participants. Sensitivity was limited: even a rule explaining the full response would have been detected only 8 to 11 times in 20.</dd>
+      <dt>Verdict</dt><dd><span class="v v-inc">Not confirmed</span>. The effect is neither confirmed nor excluded. Under the stopping rule fixed in advance, the change-detection line of the programme closed here: four attempts with three sources stayed below multiscale statistics.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s10">
+    <div class="study-head"><span class="study-id">Study 10</span><h3>Biological components in few-example learning</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Do the components that showed partial merit earlier (living culture, culture twin, retina bank) help an artificial reservoir learn from fewer examples?</dd>
+      <dt>Data</dt><dd>DANDI:001611 (85 sessions, 9 cultures) and 200 retinal cell models from study 7.</dd>
+      <dt>Comparison</dt><dd>Reservoir alone; reservoir plus a size-matched block of noise; reservoir plus a size-matched block of extra reservoir; an artificial filter with the same memory as the retina bank.</dd>
+      <dt>Criterion</dt><dd>A component enters only if it beats the better of the two size-matched fillers on the cells where learning is hard (best comparator at 0.90 or less: 4 of 25 cells).</dd>
+      <dt>Result</dt><dd>Reservoir alone 0.694; plus extra reservoir 0.713; plus culture twin 0.699; plus living culture 0.665; plus retina 0.619; plus equal-memory artificial filter 0.615. Against the best filler: culture −0.047, twin −0.013, retina −0.086. The smallest detectable effect was 0.026.</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span>. No component enters; the test set was not opened. The retina performs exactly like an artificial filter with the same memory, so its effect comes from memory length, not from measured biology.</dd>
+    </dl>
+  </article>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/change-detection.svg" alt="Horizontal bar chart of change-detection AUC. Multiscale statistics 0.674, hand-designed rule 0.627, CUSUM 0.560, marmoset retina bank 0.534, conventional network 0.527, artificial reservoir 0.525, mouse cortex bank 0.504." width="720" height="310"></div>
+    <figcaption><b>Change-point detection, studies 7 and 8.</b> Both biological banks stay close to chance, far behind classical multiscale statistics. Validation set of 200 synthetic series. The conventional network and reservoir values are from study 8.</figcaption>
+  </figure>
+
+  <h2>Pilot studies</h2>
+  <p class="prose">Pilots are short tests designed to stop an idea early. They follow the same rule (protocol frozen before the code is run) but use smaller or synthetic data.</p>
+
+  <article class="study" id="p1">
+    <div class="study-head"><span class="study-id">Pilot 1</span><h3>Retinal adaptation as an alarm filter</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>In a monitoring agent, do adaptation weights measured in the retina produce fewer false alarms than the same rule with weights fitted on non-biological telemetry?</dd>
+      <dt>Data</dt><dd>Weights from 214 retinal cells; simulated latency telemetry with benign shifts and incidents (40 series, 200 incidents, 11,520 hours in the test).</dd>
+      <dt>Result</dt><dd>False alarms per 100 h: retina 6.04, same rule fitted 0.93, classical detector 6.60, no adaptation 13.16. Retina to fitted ratio: 6.50 (5.17 to 8.75).</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span>. The form of the rule is useful; the biological numbers are not. Archived. Synthetic data only.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="p2">
+    <div class="study-head"><span class="study-id">Pilot 2</span><h3>The retina as a teacher for machine vision</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Does a front-end trained to imitate 218 real retinal cells teach an image classifier robustness to lighting corruptions?</dd>
+      <dt>Result</dt><dd>The method check failed twice. With a simulated teacher that does convey invariance, neither design detected the benefit (−0.3 and −0.5 points).</dd>
+      <dt>Verdict</dt><dd><span class="v v-not">Not run</span>. Under the frozen protocol, development and test sets were not opened.</dd>
+    </dl>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <h2>Pavone Lab</h2>
+      <p>Independent research on biological neural dynamics as computational substrates. Buenos Aires, Argentina.</p>
+      <p>Analysis code, pre-registration documents and intermediate results are maintained in a private repository. Researchers interested in collaboration are welcome to get in touch.</p>
+    </div>
+    <div>
+      <h2>Data</h2>
+      <p>All analyses use publicly released datasets, credited to their authors on the <a href="programme.html#data">programme page</a>. No raw data are redistributed on this site.</p>
+    </div>
+    <div>
+      <h2>Cite this site</h2>
+      <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
+      <p>Last updated 7 December 2026.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

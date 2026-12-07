@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pavone Lab — Biological neural dynamics as computational substrates</title>
+<meta name="description" content="An independent research programme testing, under pre-registered criteria, whether measured dynamics of living neural networks improve machine computation.">
+<meta name="author" content="Lorenzo Pavone">
+<link rel="canonical" href="https://pavone-lab.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pavone Lab">
+<meta property="og:title" content="Pavone Lab — Biological neural dynamics as computational substrates">
+<meta property="og:description" content="An independent research programme testing, under pre-registered criteria, whether measured dynamics of living neural networks improve machine computation.">
+<meta property="og:url" content="https://pavone-lab.github.io/">
+<meta property="og:image" content="https://pavone-lab.github.io/assets/fig/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/fig/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="4" fill="#0c141d"/>
+<g fill="#56b4e9"><rect x="6" y="7" width="2" height="4"/><rect x="13" y="7" width="2" height="4"/><rect x="22" y="7" width="2" height="4"/>
+<rect x="9" y="13" width="2" height="4"/><rect x="14" y="13" width="2" height="4"/><rect x="15" y="13" width="2" height="4" opacity=".6"/><rect x="18" y="13" width="2" height="4"/>
+<rect x="5" y="19" width="2" height="4"/><rect x="15" y="19" width="2" height="4"/><rect x="16" y="19" width="2" height="4"/><rect x="24" y="19" width="2" height="4"/></g></svg><span class="brand-name">Pavone Lab</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="programme.html">Programme</a>
+      <a href="studies.html">Studies</a>
+      <a href="findings.html">Findings</a>
+      <a href="proposed-study.html">Proposed study</a>
+      <a href="methods.html">Methods</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="lang-link" href="https://pavone-lab-github-io.translate.goog/?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es" lang="es">Leer en español</a>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <canvas id="raster" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1 id="hero-title">Can living neural networks compute something that artificial ones cannot?</h1>
+    <p>Pavone Lab tests whether the measured dynamics of real neurons (organoids, cortical cultures, retina, human EEG) improve reservoir computing and time-series detection when compared, under pre-registered criteria, against strong artificial baselines.</p>
+  </div>
+</section>
+
+<div class="page">
+  <dl class="status" aria-label="Programme status">
+    <div><dt>Pre-registered studies completed</dt><dd>9 studies, plus 2 pilots</dd></div>
+    <div><dt>Biological modules accepted so far</dt><dd>None to date</dd></div>
+    <div><dt>Next study</dt><dd>Human organoid data, FinalSpark Neuroplatform (pending access)</dd></div>
+  </dl>
+
+  <div class="with-aside">
+    <div class="prose">
+      <h2 style="margin-top:0">The programme in brief</h2>
+      <p>Neurons grown on electrode arrays, recorded in living tissue or measured through the scalp generate rich, history-dependent activity. Biocomputing builds on the idea that this activity can serve as a computational substrate. Pavone Lab asks a narrower question that we can actually test: when a biological component, or a digital twin fitted to its recordings, is added to a computing pipeline, does it outperform an artificial component of the same size on data it has never seen?</p>
+      <p>Every study fixes its pass criterion before any result is inspected, holds out a final test set that is opened at most once, and reports the outcome as it is. Most outcomes to date are negative. We publish them in full, because a positive result is only credible next to the negative ones that preceded it.</p>
+    </div>
+    <aside>
+      <p><b>What "accepted" means.</b> A biological module enters the system only if it improves performance on unseen data against size-matched artificial controls, and stays only if removing it makes performance worse.</p>
+      <p>Two digital twins (human and mouse organoids) reproduce spontaneous firing statistics within tolerance, but they do not yet process input.</p>
+    </aside>
+  </div>
+
+  <div class="entries">
+    <a href="programme.html">
+      <h3>Research programme</h3>
+      <p>The question, the conceptual framework and the seven public datasets analysed so far.</p>
+    </a>
+    <a href="studies.html">
+      <h3>Study records</h3>
+      <p>Each study with its question, comparison, pre-registered criterion, result and verdict.</p>
+    </a>
+    <a href="proposed-study.html">
+      <h3>Proposed study: FinalSpark data</h3>
+      <p>Design of the next study, on stimulated human brain organoids, fixed before data access.</p>
+    </a>
+  </div>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/phase10-team.svg" alt="Dot plot with confidence intervals. Adding a size-matched block of artificial reservoir scores highest (0.713); adding the living rat culture (0.665) or the marmoset retina bank (0.619) scores below the reservoir alone (0.694)." width="720" height="390"></div>
+    <figcaption><b>Study 10: biological components against size-matched controls.</b> In few-example learning, adding more artificial reservoir helps more than adding any biological component. Mean AUC with 95% confidence intervals over 9 rat cultures (DANDI 001611) and 200 retinal cell models (marmoset retina). Validation set; held-out test not opened because no component passed.</figcaption>
+  </figure>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <h2>Pavone Lab</h2>
+      <p>Independent research on biological neural dynamics as computational substrates. Buenos Aires, Argentina.</p>
+      <p>Analysis code, pre-registration documents and intermediate results are maintained in a private repository. Researchers interested in collaboration are welcome to get in touch.</p>
+    </div>
+    <div>
+      <h2>Data</h2>
+      <p>All analyses use publicly released datasets, credited to their authors on the <a href="programme.html#data">programme page</a>. No raw data are redistributed on this site.</p>
+    </div>
+    <div>
+      <h2>Cite this site</h2>
+      <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
+      <p>Last updated 7 December 2026.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Findings — Pavone Lab</title>
+<meta name="description" content="Exploratory finding of slow gain adaptation in marmoset retina under naturalistic stimulation, and cross-study observations from the Pavone Lab programme.">
+<meta name="author" content="Lorenzo Pavone">
+<link rel="canonical" href="https://pavone-lab.github.io/findings.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pavone Lab">
+<meta property="og:title" content="Findings — Pavone Lab">
+<meta property="og:description" content="Exploratory finding of slow gain adaptation in marmoset retina under naturalistic stimulation, and cross-study observations from the Pavone Lab programme.">
+<meta property="og:url" content="https://pavone-lab.github.io/findings.html">
+<meta property="og:image" content="https://pavone-lab.github.io/assets/fig/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/fig/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="4" fill="#0c141d"/>
+<g fill="#56b4e9"><rect x="6" y="7" width="2" height="4"/><rect x="13" y="7" width="2" height="4"/><rect x="22" y="7" width="2" height="4"/>
+<rect x="9" y="13" width="2" height="4"/><rect x="14" y="13" width="2" height="4"/><rect x="15" y="13" width="2" height="4" opacity=".6"/><rect x="18" y="13" width="2" height="4"/>
+<rect x="5" y="19" width="2" height="4"/><rect x="15" y="19" width="2" height="4"/><rect x="16" y="19" width="2" height="4"/><rect x="24" y="19" width="2" height="4"/></g></svg><span class="brand-name">Pavone Lab</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="programme.html">Programme</a>
+      <a href="studies.html">Studies</a>
+      <a href="findings.html" aria-current="page">Findings</a>
+      <a href="proposed-study.html">Proposed study</a>
+      <a href="methods.html">Methods</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="lang-link" href="https://pavone-lab-github-io.translate.goog/findings.html?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es" lang="es">Leer en español</a>
+  </div>
+</header>
+<main id="main">
+<div class="page">
+  <header class="page-head">
+    <p class="kicker">Findings</p>
+    <h1>Slow gain adaptation in the marmoset retina</h1>
+    <p class="lede">An exploratory analysis found that retinal ganglion cells reduce their response after seconds of high stimulus energy, more strongly in parasol cells than in midget cells. The result is consistent with known retinal physiology. It comes from a single retina and is not a confirmatory result.</p>
+  </header>
+
+  <div class="callout caution">
+    <p><strong>Status: exploratory, single retina.</strong> This analysis was not pre-registered. It used only a development retina; the test retinas were not touched. It replicates across independent data segments of the same retina but could not be tested in a second retina, whose repeated responses to the movie are not reproducible across trials.</p>
+  </div>
+
+  <div class="with-aside">
+    <div class="prose">
+      <h2>Why look again</h2>
+      <p>Study 7 found only a weak, fast adaptation under a white-noise checkerboard. That stimulus has constant contrast, so slow adaptation, the classic form that unfolds over seconds, could not appear. The same retina was also recorded during a naturalistic movie, in which local contrast changes continuously. We therefore asked whether recent stimulus energy predicts a reduction in response.</p>
+
+      <h2>What we found</h2>
+      <ul>
+        <li><strong>History matters.</strong> Adding recent stimulus energy improves the correlation between predicted and measured responses by +0.018 (+0.014 to +0.022), with 166 of 214 cells improving. The same quantity computed from <em>future</em> energy, which cannot cause the response, adds only +0.002.</li>
+        <li><strong>It is suppressive and slow.</strong> The weights on past energy are negative at every time scale tested; for energy received 3 to 12 seconds earlier, they are negative in 98% of cells.</li>
+        <li><strong>It is cell-type specific.</strong> The effect is larger in OFF parasol cells (+0.042, +0.035 to +0.048, 31 cells) than in OFF midget cells (+0.005, +0.001 to +0.010, 49 cells), in line with the established view that the magnocellular pathway adapts more strongly to contrast.</li>
+        <li><strong>It replicates within the retina.</strong> Per-cell weights estimated on an independent segment of the recording correlate with the originals between 0.59 and 0.92, depending on the time scale (202 cells).</li>
+        <li><strong>Recovery is not slower than onset.</strong> A model with fast suppression and slow recovery did not fit better than a symmetric one (−0.0004 bits per spike, −0.0069 to +0.0034). In parasol cells the tendency is the opposite: suppression builds over about 0.2 s and releases within about 0.05 s.</li>
+      </ul>
+    </div>
+    <aside>
+      <p><b>Data.</b> Marmoset retina, Sridhar … Gollisch 2025 (CC-BY-4.0). One development retina, naturalistic movie, 214 cells.</p>
+      <p><b>Measure.</b> Gain in correlation between predicted and trial-averaged response on repeated movie segments.</p>
+    </aside>
+  </div>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/retina-adaptation.svg" alt="Two bar charts. Left: adding past stimulus energy improves prediction by 0.018, future energy only by 0.002. Right: the improvement is 0.042 in parasol cells and 0.005 in midget cells." width="720" height="290"></div>
+    <figcaption><b>Slow adaptation in one marmoset retina.</b> Left: improvement in response prediction from past stimulus energy and from a future-energy control (95% CI for the past-energy effect: 0.014 to 0.022). Right: the same improvement in OFF parasol (31 cells) and OFF midget (49 cells) cells. Exploratory, single retina.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>Why it does not help detect change</h2>
+    <p>A detector bank built from these cells, with and without the measured history, performs at the same level as one with randomised history: 0.535, 0.529 and 0.540 AUC, against 0.673 for multiscale statistics on the same 60 series. The most likely explanation is functional. Retinal adaptation exists to make the output <em>independent</em> of the prevailing contrast level, and it therefore removes precisely the kind of change a detector is asked to report.</p>
+    <p>We think this is a useful negative result for biocomputing. A mechanism can be real, well characterised and biologically important, and still be the wrong primitive for a given computational task.</p>
+
+    <h2 id="cross-study">Observations across studies</h2>
+    <ol>
+      <li><strong>Biological structure is real.</strong> A stimulated culture mixes and briefly retains its input beyond what the input alone provides (study 4); cultures improve at separating hidden sources across sessions (study 6); the cortex of the human brain responds reliably to rare auditory patterns (study 9).</li>
+      <li><strong>Size-matched artificial capacity wins.</strong> When biological components are added to a reservoir, a block of extra artificial reservoir of the same size helps more (study 10). Adding a size-matched block of noise makes performance worse, which shows that the comparison is sensitive to what is added.</li>
+      <li><strong>Simple statistics set a high bar for change detection.</strong> Multiscale statistics remain ahead of every biological variant tested, across retina, cortex and EEG (studies 7 to 9).</li>
+      <li><strong>Input is the bottleneck.</strong> Twins fitted to spontaneous activity carry almost no information about an imposed input (study 5). The decisive data are recordings of organoids under rich, patterned stimulation.</li>
+    </ol>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <h2>Pavone Lab</h2>
+      <p>Independent research on biological neural dynamics as computational substrates. Buenos Aires, Argentina.</p>
+      <p>Analysis code, pre-registration documents and intermediate results are maintained in a private repository. Researchers interested in collaboration are welcome to get in touch.</p>
+    </div>
+    <div>
+      <h2>Data</h2>
+      <p>All analyses use publicly released datasets, credited to their authors on the <a href="programme.html#data">programme page</a>. No raw data are redistributed on this site.</p>
+    </div>
+    <div>
+      <h2>Cite this site</h2>
+      <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
+      <p>Last updated 7 December 2026.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

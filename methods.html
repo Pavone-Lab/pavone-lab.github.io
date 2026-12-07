@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods — Pavone Lab</title>
+<meta name="description" content="How Pavone Lab runs its studies: pre-registration, held-out tests, eleven method rules learned from earlier failures, and a human-directed, AI-assisted workflow.">
+<meta name="author" content="Lorenzo Pavone">
+<link rel="canonical" href="https://pavone-lab.github.io/methods.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pavone Lab">
+<meta property="og:title" content="Methods — Pavone Lab">
+<meta property="og:description" content="How Pavone Lab runs its studies: pre-registration, held-out tests, eleven method rules learned from earlier failures, and a human-directed, AI-assisted workflow.">
+<meta property="og:url" content="https://pavone-lab.github.io/methods.html">
+<meta property="og:image" content="https://pavone-lab.github.io/assets/fig/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/fig/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="4" fill="#0c141d"/>
+<g fill="#56b4e9"><rect x="6" y="7" width="2" height="4"/><rect x="13" y="7" width="2" height="4"/><rect x="22" y="7" width="2" height="4"/>
+<rect x="9" y="13" width="2" height="4"/><rect x="14" y="13" width="2" height="4"/><rect x="15" y="13" width="2" height="4" opacity=".6"/><rect x="18" y="13" width="2" height="4"/>
+<rect x="5" y="19" width="2" height="4"/><rect x="15" y="19" width="2" height="4"/><rect x="16" y="19" width="2" height="4"/><rect x="24" y="19" width="2" height="4"/></g></svg><span class="brand-name">Pavone Lab</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="programme.html">Programme</a>
+      <a href="studies.html">Studies</a>
+      <a href="findings.html">Findings</a>
+      <a href="proposed-study.html">Proposed study</a>
+      <a href="methods.html" aria-current="page">Methods</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="lang-link" href="https://pavone-lab-github-io.translate.goog/methods.html?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es" lang="es">Leer en español</a>
+  </div>
+</header>
+<main id="main">
+<div class="page">
+  <header class="page-head">
+    <p class="kicker">Methods</p>
+    <h1>How a study is run</h1>
+    <p class="lede">The programme is built to make false positives expensive. Criteria are written before results exist, test data are opened once, and every rule below was added after a specific failure or near-failure in an earlier study.</p>
+  </header>
+
+  <div class="with-aside">
+    <div class="prose">
+      <h2>Study life cycle</h2>
+      <ol>
+        <li><strong>Question and input audit.</strong> The question is phrased so that it can fail. Before choosing a dataset, we check that its input has the variation the hypothesis needs.</li>
+        <li><strong>Margin check.</strong> Comparators are run first. If the best of them is already near ceiling, the task cannot reveal a contribution and is replaced.</li>
+        <li><strong>Pre-registration.</strong> The criterion, comparators, data split and minimum effect are written down and committed with a timestamp before any analysis code touches the responses.</li>
+        <li><strong>Method check.</strong> The analysis is run on simulated data with known ground truth, including an adversarial case. Two study designs were rejected at this stage before any real data were inspected.</li>
+        <li><strong>External review.</strong> An independent AI model reviews the criterion once, looking for false-positive routes. Changes are logged with their reason.</li>
+        <li><strong>Validation, then test.</strong> Validation runs on two independent computing environments; if verdicts differ, the method is not ready. The held-out test is opened once, and only if validation passes for a model of our own.</li>
+        <li><strong>Report.</strong> Numbers, intervals and verdict are logged with their source, and published in the study records whatever the outcome.</li>
+      </ol>
+    </div>
+    <aside>
+      <p><b>Why a held-out test can stay closed.</b> When a model of our own fails validation, opening the test would spend unseen data without answering anything. Measurements of a biological substrate are the exception: they answer the question either way, so their test is opened once.</p>
+    </aside>
+  </div>
+
+  <h2>Eleven method rules</h2>
+  <ol class="principles">
+    <li><b>Margin before effort.</b> Measure the comparators first; do not spend a study on a task they already solve.</li>
+    <li><b>One case does not decide.</b> A win must hold for the median unit and survive removal of the best unit; otherwise it is reported as fragile.</li>
+    <li><b>Detectable effect stated in advance.</b> The smallest effect the available units can detect is computed before the study. If it is unreasonably large, the study is redesigned.</li>
+    <li><b>Noise ceiling.</b> Where stimuli repeat, the network's consistency with itself bounds what any model can explain, and is reported.</li>
+    <li><b>Comparators under equal noise.</b> Artificial comparators are also evaluated with the same spike-count noise as the biological network.</li>
+    <li><b>External criterion review.</b> A second, independent reviewer examines the criterion once before results exist.</li>
+    <li><b>Two machines.</b> Every validation is reproduced on two separate environments before a test is opened.</li>
+    <li><b>Adversarial case.</b> Method checks always include a simulated system that changes without having the property being tested.</li>
+    <li><b>Input before source.</b> A dataset is chosen only after confirming its input varies in the way the mechanism requires.</li>
+    <li><b>Method check before the criterion is closed,</b> and at realistic firing rates.</li>
+    <li><b>No absolute thresholds.</b> Minimum counts scale with recording size and are checked against every session, including test sessions; every measurement reports its sensitivity at the real rates.</li>
+  </ol>
+
+  <div class="prose">
+    <h2>Mistakes we report</h2>
+    <p>Pre-registration only works if errors in the criteria are published, not quietly fixed. Examples from the log: a fixed spike-count threshold that made the test sessions of study 8 unmeasurable; a misreading of the stimulation protocol in study 8, corrected before the criterion was written; a separation method in study 6 whose verdict depended on the machine until it was stabilised; and a miscalibrated "low light" condition in pilot 2, left uncorrected after the fact.</p>
+
+    <h2 id="workflow">How the work is done</h2>
+    <p>Pavone Lab is a one-person research programme. Lorenzo Pavone formulates the questions and hypotheses, sets the rules of method, reviews every criterion before it is frozen and decides what each result means for the programme.</p>
+    <p>Implementation and analysis are AI-assisted. AI systems write and run the analysis code under the frozen protocol, and a second, independent AI system acts as the external reviewer of each criterion. This division of labour makes the safeguards above essential rather than optional: pre-registration, method checks with adversarial cases, and replication on two machines exist so that results do not depend on trusting any single author, human or machine.</p>
+    <p>All computation runs on free cloud infrastructure. Analysis code, pre-registration documents and the complete study log are kept in a private repository with full version history.</p>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <h2>Pavone Lab</h2>
+      <p>Independent research on biological neural dynamics as computational substrates. Buenos Aires, Argentina.</p>
+      <p>Analysis code, pre-registration documents and intermediate results are maintained in a private repository. Researchers interested in collaboration are welcome to get in touch.</p>
+    </div>
+    <div>
+      <h2>Data</h2>
+      <p>All analyses use publicly released datasets, credited to their authors on the <a href="programme.html#data">programme page</a>. No raw data are redistributed on this site.</p>
+    </div>
+    <div>
+      <h2>Cite this site</h2>
+      <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
+      <p>Last updated 7 December 2026.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

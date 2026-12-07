@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research programme — Pavone Lab</title>
+<meta name="description" content="The central question, conceptual framework and public datasets of the Pavone Lab research programme on biological neural dynamics and computation.">
+<meta name="author" content="Lorenzo Pavone">
+<link rel="canonical" href="https://pavone-lab.github.io/programme.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pavone Lab">
+<meta property="og:title" content="Research programme — Pavone Lab">
+<meta property="og:description" content="The central question, conceptual framework and public datasets of the Pavone Lab research programme on biological neural dynamics and computation.">
+<meta property="og:url" content="https://pavone-lab.github.io/programme.html">
+<meta property="og:image" content="https://pavone-lab.github.io/assets/fig/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/fig/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="4" fill="#0c141d"/>
+<g fill="#56b4e9"><rect x="6" y="7" width="2" height="4"/><rect x="13" y="7" width="2" height="4"/><rect x="22" y="7" width="2" height="4"/>
+<rect x="9" y="13" width="2" height="4"/><rect x="14" y="13" width="2" height="4"/><rect x="15" y="13" width="2" height="4" opacity=".6"/><rect x="18" y="13" width="2" height="4"/>
+<rect x="5" y="19" width="2" height="4"/><rect x="15" y="19" width="2" height="4"/><rect x="16" y="19" width="2" height="4"/><rect x="24" y="19" width="2" height="4"/></g></svg><span class="brand-name">Pavone Lab</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="programme.html" aria-current="page">Programme</a>
+      <a href="studies.html">Studies</a>
+      <a href="findings.html">Findings</a>
+      <a href="proposed-study.html">Proposed study</a>
+      <a href="methods.html">Methods</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="lang-link" href="https://pavone-lab-github-io.translate.goog/programme.html?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es" lang="es">Leer en español</a>
+  </div>
+</header>
+<main id="main">
+<div class="page">
+  <header class="page-head">
+    <p class="kicker">Research programme</p>
+    <h1>Do measured biological dynamics add computational value?</h1>
+    <p class="lede">Biological neural networks adapt, habituate, predict and separate mixed signals. The programme asks whether those measured properties, transferred into a computing system, outperform artificial components of the same size on unseen data.</p>
+  </header>
+
+  <div class="with-aside">
+    <div class="prose">
+      <h2 id="question">Central question</h2>
+      <p>Do mechanisms that can be <em>measured</em> in real neural networks (gain control, habituation, two-level prediction, source separation and intrinsic network dynamics) yield better reservoir computing and better change and anomaly detection in noisy, non-stationary time series than classical detectors and artificial reservoirs?</p>
+      <p>The question is phrased so that it can fail. A positive answer requires a biological component to beat its own non-biological version: the same algorithm with hand-set or shuffled parameters. If it does not, whatever worked was statistics, not biology, and we report it as such.</p>
+
+      <h2 id="framework">Conceptual framework</h2>
+      <p><strong>Digital twins, one per source.</strong> Each biological source is modelled separately, because organoids, dissociated cultures, retina and cortex each have their own firing character. A twin is first required to reproduce the source's spontaneous activity statistics on held-out data before it is used for anything else.</p>
+      <p><strong>A modular hybrid reservoir.</strong> Biological components and their twins are candidate modules in a reservoir-computing system. The system is a team of labelled modules, not a blend: each module enters through an ablation test and can be removed by one.</p>
+      <p><strong>A trained readout.</strong> A small readout model learns to interpret the joint state of the modules. The readout is identical across all comparisons, so differences reflect the modules, not the reader.</p>
+      <p><strong>Fixed comparators.</strong> Every result is compared with an untrained random baseline, a classical artificial reservoir and a conventional machine-learning model, together with task-specific classical methods such as CUSUM and multiscale statistics for change detection, or FastICA for source separation.</p>
+    </div>
+    <aside>
+      <p><b>Acceptance rule.</b> A module enters only if it improves performance on data it has not seen. It stays only if removing it makes performance worse.</p>
+      <p><b>Primary task.</b> Change-point detection in non-stationary series was chosen because classical learned models leave the most room there: the best artificial comparator reaches an AUC of 0.674, compared with 0.91 to 0.94 on anomaly detection.</p>
+    </aside>
+  </div>
+
+  <h2 id="data">Data sources</h2>
+  <p class="prose">All data are public recordings released by their authors. We use detected spikes and stimulus timings; raw voltage traces are not redistributed. Colours identify each source consistently across figures.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Datasets analysed, with original authors and licences</caption>
+      <thead><tr><th>Source</th><th>Preparation</th><th>Input</th><th>Reference</th><th>Licence</th></tr></thead>
+      <tbody>
+        <tr><td><span style="color:var(--human)">■</span> Human brain organoids</td><td>Organoids on high-density arrays, spontaneous activity</td><td>None</td><td>DANDI:001603, van der Molen et al. 2025; original data Sharf et al. 2022 and Alam El Din et al. 2025</td><td>CC-BY-4.0</td></tr>
+        <tr><td><span style="color:var(--mouse)">■</span> Mouse brain organoids</td><td>As above</td><td>None</td><td>DANDI:001603</td><td>CC-BY-4.0</td></tr>
+        <tr><td><span style="color:var(--rat-sp)">■</span> Rat cortical cultures</td><td>Dissociated cortex, spontaneous activity</td><td>None</td><td>DANDI:002020</td><td>CC-BY-4.0</td></tr>
+        <tr><td><span style="color:var(--rat-st)">■</span> Rat cortical cultures, stimulated</td><td>Dissociated cortex on arrays</td><td>Patterned electrical pulses</td><td>DANDI:001611, Mayama, Shimizu, Takano, Akita &amp; Takahashi 2026</td><td>CC-BY-4.0</td></tr>
+        <tr><td><span style="color:var(--rat-st)">■</span> Rat cortical cultures, blind source separation</td><td>Dissociated cortex, 60 cultures</td><td>Pulses mixing two hidden sources</td><td>Isomura, Kotani, Jimbo &amp; Friston 2023, <i>Nat Commun</i> 14:4547</td><td>GPL-3.0 (author repository)</td></tr>
+        <tr><td>□ Marmoset retina</td><td>Ex vivo retina, 4 retinas, 1,157 cells</td><td>White-noise checkerboard; naturalistic movie</td><td>Sridhar … Gollisch 2025, G-Node doi:10.12751/g-node.t43ph1</td><td>CC-BY-4.0</td></tr>
+        <tr><td><span style="color:#8f78c4">■</span> Mouse visual cortex</td><td>Awake mice, Neuropixels, 10 sessions</td><td>Intracortical electrical pulses</td><td>DANDI:000774, Hickman, Hughes, Sahai, Miles &amp; Denman 2025, bioRxiv 10.1101/2025.10.28.685195</td><td>CC-BY-4.0</td></tr>
+        <tr><td><span style="color:#b8ad00">■</span> Human EEG</td><td>15 participants</td><td>Local–global auditory paradigm</td><td>OpenNeuro ds005429, Rutiku, Fiscone, Massimini &amp; Sarasso 2024, <i>Eur J Neurosci</i> 59:842</td><td>CC0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small prose">Screened for feasibility but not analysed: DANDI:001336 (Johnson &amp; Acha, human organoids with shell arrays; the stimulation varies only in amplitude between files) and DANDI:000563 (Allen Institute, temporal-barcode visual stimulation).</p>
+
+  <h2 id="status">Where the programme stands</h2>
+  <div class="prose">
+    <p>Nine pre-registered studies and two pilot studies have been completed. Their results converge on three observations, each documented in the <a href="studies.html">study records</a>:</p>
+    <ol>
+      <li>Biological recordings carry real, measurable structure: a stimulated culture mixes and briefly remembers its input, a retina adapts slowly to stimulus energy (exploratory, one retina), and the human brain responds to rare auditory patterns.</li>
+      <li>In every computational test so far, a classical method (an artificial reservoir, a conventional model or a simple statistic) performs as well or better. In few-example learning, adding more artificial reservoir helps more than adding any biological component.</li>
+      <li>For change-point detection, simple multiscale statistics (AUC 0.674) remain ahead of every biological variant tested (between 0.50 and 0.54).</li>
+    </ol>
+    <p>The most informative next step is data from human organoids that receive patterned stimulation and are recorded live over long periods. That is the design of the <a href="proposed-study.html">proposed study</a>.</p>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <h2>Pavone Lab</h2>
+      <p>Independent research on biological neural dynamics as computational substrates. Buenos Aires, Argentina.</p>
+      <p>Analysis code, pre-registration documents and intermediate results are maintained in a private repository. Researchers interested in collaboration are welcome to get in touch.</p>
+    </div>
+    <div>
+      <h2>Data</h2>
+      <p>All analyses use publicly released datasets, credited to their authors on the <a href="programme.html#data">programme page</a>. No raw data are redistributed on this site.</p>
+    </div>
+    <div>
+      <h2>Cite this site</h2>
+      <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
+      <p>Last updated 7 December 2026.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
