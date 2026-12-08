@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Methods — Pavone Lab</title>
-<meta name="description" content="How Pavone Lab runs its studies: pre-registration, held-out tests, eleven method rules learned from earlier failures, and a human-directed, AI-assisted workflow.">
+<meta name="description" content="How Pavone Lab runs its studies: pre-registration, held-out tests, fourteen method rules learned from earlier failures, and a human-directed, AI-assisted workflow.">
 <meta name="author" content="Lorenzo Pavone">
 <link rel="canonical" href="https://pavone-lab.github.io/methods.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pavone Lab">
 <meta property="og:title" content="Methods — Pavone Lab">
-<meta property="og:description" content="How Pavone Lab runs its studies: pre-registration, held-out tests, eleven method rules learned from earlier failures, and a human-directed, AI-assisted workflow.">
+<meta property="og:description" content="How Pavone Lab runs its studies: pre-registration, held-out tests, fourteen method rules learned from earlier failures, and a human-directed, AI-assisted workflow.">
 <meta property="og:url" content="https://pavone-lab.github.io/methods.html">
 <meta property="og:image" content="https://pavone-lab.github.io/assets/fig/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -55,7 +55,7 @@
         <li><strong>Question and input audit.</strong> The question is phrased so that it can fail. Before choosing a dataset, we check that its input has the variation the hypothesis needs.</li>
         <li><strong>Margin check.</strong> Comparators are run first. If the best of them is already near ceiling, the task cannot reveal a contribution and is replaced.</li>
         <li><strong>Pre-registration.</strong> The criterion, comparators, data split and minimum effect are written down and committed with a timestamp before any analysis code touches the responses.</li>
-        <li><strong>Method check.</strong> The analysis is run on simulated data with known ground truth, including an adversarial case. Two study designs were rejected at this stage before any real data were inspected.</li>
+        <li><strong>Method check.</strong> The analysis is run on simulated data with known ground truth, including an adversarial case. Several study designs have been rejected at this stage before any real data were inspected.</li>
         <li><strong>External review.</strong> An independent AI model reviews the criterion once, looking for false-positive routes. Changes are logged with their reason.</li>
         <li><strong>Validation, then test.</strong> Validation runs on two independent computing environments; if verdicts differ, the method is not ready. The held-out test is opened once, and only if validation passes for a model of our own.</li>
         <li><strong>Report.</strong> Numbers, intervals and verdict are logged with their source, and published in the study records whatever the outcome.</li>
@@ -66,7 +66,7 @@
     </aside>
   </div>
 
-  <h2>Eleven method rules</h2>
+  <h2>Fourteen method rules</h2>
   <ol class="principles">
     <li><b>Margin before effort.</b> Measure the comparators first; do not spend a study on a task they already solve.</li>
     <li><b>One case does not decide.</b> A win must hold for the median unit and survive removal of the best unit; otherwise it is reported as fragile.</li>
@@ -79,11 +79,14 @@
     <li><b>Input before source.</b> A dataset is chosen only after confirming its input varies in the way the mechanism requires.</li>
     <li><b>Method check before the criterion is closed,</b> and at realistic firing rates.</li>
     <li><b>No absolute thresholds.</b> Minimum counts scale with recording size and are checked against every session, including test sessions; every measurement reports its sensitivity at the real rates.</li>
+    <li><b>Blend weights on unseen data.</b> Any weight that combines a trained model with another component is chosen on a segment the trained model has not seen; otherwise the trained model looks better than it is and the blend is biased toward it.</li>
+    <li><b>A winnable case that is truly winnable.</b> The positive control of a method check must be able to win on the task actually measured (for example, a noisy oracle), not merely be larger.</li>
+    <li><b>Slow controls on the same clock.</b> With slow signals, every control (a channel without the organism, an unstimulated organism) is measured in the same windows and at the same hours as the stimulus.</li>
   </ol>
 
   <div class="prose">
     <h2>Mistakes we report</h2>
-    <p>Pre-registration only works if errors in the criteria are published, not quietly fixed. Examples from the log: a fixed spike-count threshold that made the test sessions of study 8 unmeasurable; a misreading of the stimulation protocol in study 8, corrected before the criterion was written; a separation method in study 6 whose verdict depended on the machine until it was stabilised; and a miscalibrated "low light" condition in pilot 2, left uncorrected after the fact.</p>
+    <p>Pre-registration only works if errors in the criteria are published, not quietly fixed. Examples from the log: a fixed spike-count threshold that made the test sessions of study 8 unmeasurable; a misreading of the stimulation protocol in study 8, corrected before the criterion was written; a separation method in study 6 whose verdict depended on the machine until it was stabilised; a miscalibrated "low light" condition in pilot 2, left uncorrected after the fact; a "winnable" positive control in study 12 that could not actually win, replaced by an oracle before any connectome was run; and, in study 14, a first design in which the reference window overlapped the measurement and penalised the very anticipation being tested, corrected before any real response was inspected.</p>
 
     <h2 id="workflow">How the work is done</h2>
     <p>Pavone Lab is a one-person research programme, started in December 2026. Every study is a secondary analysis of publicly released recordings; no tissue is cultured or recorded by the lab. Combined with AI-assisted implementation, this means a study can be designed, checked and completed in hours or days rather than months, which is why the safeguards below matter so much. Lorenzo Pavone formulates the questions and hypotheses, sets the rules of method, reviews every criterion before it is frozen and decides what each result means for the programme.</p>
@@ -106,7 +109,7 @@
     <div>
       <h2>Cite this site</h2>
       <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
-      <p>Last updated 7 December 2026.</p>
+      <p>Last updated 8 December 2026.</p>
     </div>
   </div>
 </footer>

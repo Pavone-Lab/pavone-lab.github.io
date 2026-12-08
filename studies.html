@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Study records — Pavone Lab</title>
-<meta name="description" content="Pre-registered study records of Pavone Lab: question, data, comparison, criterion, result and verdict for each study, including negative results.">
+<meta name="description" content="Pre-registered study records of Pavone Lab: question, data, comparison, criterion, result and verdict for each study, including negative results, from neural recordings to whole-animal connectomes and plant electrophysiology.">
 <meta name="author" content="Lorenzo Pavone">
 <link rel="canonical" href="https://pavone-lab.github.io/studies.html">
 <meta property="og:type" content="website">
@@ -44,7 +44,7 @@
 <div class="page">
   <header class="page-head">
     <p class="kicker">Study records</p>
-    <h1>Nine pre-registered studies and two pilots</h1>
+    <h1>Thirteen pre-registered studies and two pilots</h1>
     <p class="lede">Each record states the question, the data, what was compared, the criterion fixed before any result was inspected, the result and the verdict. Intervals are 95% bootstrap confidence intervals over the independent unit (culture, retina, session or participant) unless stated otherwise.</p>
   </header>
 
@@ -62,12 +62,16 @@
         <tr><td><a href="#s8">8</a></td><td>Does cortex habituate to repeated pulses, and do its filters detect change?</td><td>Mouse cortex</td><td><span class="v v-fail">Fail</span></td></tr>
         <tr><td><a href="#s9">9</a></td><td>Does the brain's surprise response follow a rule with memory?</td><td>Human EEG</td><td><span class="v v-inc">Not confirmed</span></td></tr>
         <tr><td><a href="#s10">10</a></td><td>Do biological components improve few-example learning?</td><td>Rat cultures, retina</td><td><span class="v v-fail">Fail</span></td></tr>
+        <tr><td><a href="#s12">12</a></td><td>Does the wiring of a whole nervous system make a better reservoir?</td><td>Five connectomes</td><td><span class="v v-fail">Fail</span> for all five</td></tr>
+        <tr><td><a href="#s13">13</a></td><td>Is a plant's voltage response to light biological?</td><td>Lettuce plants</td><td><span class="v v-fail">Fail</span> at light-on; light-off response is plant-derived (post hoc)</td></tr>
+        <tr><td><a href="#s14">14</a></td><td>Does the plant anticipate a fixed dawn?</td><td>Lettuce plants</td><td><span class="v v-inc">Not detected</span> (low sensitivity)</td></tr>
+        <tr><td><a href="#s15">15</a></td><td>Does the previous light change the response to the next, and does an omitted pulse register?</td><td>Lettuce plants</td><td><span class="v v-fail">Fail</span> (memory); <span class="v v-not">Not run</span> (omission)</td></tr>
         <tr><td><a href="#p1">P1</a></td><td>Do retinal adaptation parameters reduce false alarms in monitoring?</td><td>Marmoset retina</td><td><span class="v v-fail">Fail</span></td></tr>
         <tr><td><a href="#p2">P2</a></td><td>Can a retina teach a vision model robustness to lighting?</td><td>Marmoset retina</td><td><span class="v v-not">Not run</span> (method check failed)</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small prose">Study numbering follows the internal programme log; study 1 was data acquisition and curation. Verdicts: <span class="v v-pass">Pass</span> met the pre-registered criterion. <span class="v v-fail">Fail</span> did not. <span class="v v-inc">Not confirmed</span> the effect was neither confirmed nor excluded. <span class="v v-not">Not run</span> the study stopped at a pre-registered checkpoint.</p>
+  <p class="small prose">Study numbering follows the internal programme log; study 1 was data acquisition and curation, and study 11 was a feasibility screen of DANDI:001336 that stopped before analysis (see the <a href="programme.html#data">programme page</a>). Verdicts: <span class="v v-pass">Pass</span> met the pre-registered criterion. <span class="v v-fail">Fail</span> did not. <span class="v v-inc">Not confirmed</span> / <span class="v v-inc">Not detected</span> the effect was neither confirmed nor excluded. <span class="v v-not">Not run</span> the study stopped at a pre-registered checkpoint.</p>
 
   <article class="study" id="s2">
     <div class="study-head"><span class="study-id">Study 2</span><h3>Digital twins of spontaneous activity</h3></div>
@@ -182,6 +186,67 @@
     <figcaption><b>Change-point detection, studies 7 and 8.</b> Both biological banks stay close to chance, far behind classical multiscale statistics. Validation set of 200 synthetic series. The conventional network and reservoir values are from study 8.</figcaption>
   </figure>
 
+  <article class="study" id="s12">
+    <div class="study-head"><span class="study-id">Study 12</span><h3>Whole-animal connectomes as reservoirs</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>When the complete wiring diagram of a nervous system is used as the recurrent network of a reservoir, does it compute better, or more robustly without tuning, than the same network with its connections rearranged, or than a classical random reservoir?</dd>
+      <dt>Data</dt><dd>Five published connectomes: the nematode <i>C. elegans</i> (Cook et al. 2019), the <i>Ciona</i> tadpole larva (Ryan et al. 2016), the <i>Platynereis</i> larva (Verasztó et al. 2025), the <i>Drosophila</i> larva (Winding et al. 2023) and subnetworks of the adult <i>Drosophila</i> brain with neurotransmitter-based signs (FlyWire). The zebrafish connectome was not tested because it is not available as a downloadable table.</dd>
+      <dt>Comparison</dt><dd>For each connectome: a degree-preserving shuffle, the same connections placed at random, and a classical random reservoir, all matched in size and spectral scale; plus a linear rule, a conventional network and a random baseline. Three tasks (two standard benchmarks, NARMA10 and Mackey–Glass prediction, and a multi-signal incident alert), each with few and many training examples.</dd>
+      <dt>Criterion</dt><dd>Robustness advantage if, without tuning, a connectome beats its best control in at least 4 of 6 task conditions (3 with the interval above zero) and loses in none. Otherwise, "not worse" if its tuned performance stays within 0.02 NRMSE or 0.01 AUC of the best control. Otherwise, fail.</dd>
+      <dt>Result</dt><dd>No connectome beats its best control with an interval above zero in any untuned condition; each loses, with the interval below zero, in 4 or 5 of 6. Against its own connections placed at random, the real wiring never wins and loses in 3 to 5 of 6 conditions; against the degree-preserving shuffle it ties almost everywhere and never wins. In the incident alert all reservoirs fall between 0.78 and 0.84 AUC, and with many training incidents a simple linear rule matches them (0.833).</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span> for all five connectomes. The held-out test seeds were not opened. In an exploratory follow-up on the adult fly, real and shuffled neurotransmitter signs performed alike: the amount of inhibition matters, not where it sits. Deviations: one computing environment, no external review, synthetic tasks.</dd>
+    </dl>
+  </article>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/connectome-alert.svg" alt="Two range plots of incident-detection AUC. With few training incidents: five connectomes 0.789 to 0.805, classical reservoir 0.783 to 0.802, linear rule 0.786, multiscale statistics 0.766, conventional network 0.671. With many: classical reservoir 0.826 to 0.837, linear rule 0.833, connectomes 0.818 to 0.832, multiscale statistics 0.813, conventional network 0.758." width="720" height="257"></div>
+    <figcaption><b>Study 12: incident alert with whole-animal connectomes.</b> Reservoirs built from five real wiring diagrams perform like a classical random reservoir, and with many training incidents a simple linear rule matches them. Ranges span the five connectomes and the five size-matched classical reservoirs; mean AUC over 8 development seeds, tuned on validation.</figcaption>
+  </figure>
+
+  <h2 id="plants">Plant electrophysiology</h2>
+  <p class="prose">Plants generate slow electrical signals in response to light. They are not neural tissue, but they are the first living system in our data with a programmed input, a recorded response and a no-plant control channel in the same experiment. The question here is whether a slow living signal carries any sense of time (anticipation, memory, expectation) that a computing system could use. All three studies use the lettuce (<i>Lactuca sativa</i>) recordings of Seitz et al. 2026; the final 20% of every recording is held out and was not inspected. These three studies ran on a single computing environment without external review; both are deviations from the standard protocol.</p>
+
+  <article class="study" id="s13">
+    <div class="study-head"><span class="study-id">Study 13</span><h3>Is the light response biological?</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Is the leaf–stem voltage response to light onset produced by the plant, rather than by the recording equipment or the time of day?</dd>
+      <dt>Data</dt><dd>Experiment K: three repetitions of about 143 hours, each with 16 plants exposed to five light colours in a fixed hourly sequence, one plant kept in darkness and one channel of substrate without a plant. Channels excluded by the original authors were excluded here.</dd>
+      <dt>Comparison</dt><dd>Plants against the substrate channel, the dark-kept plant and hours of continued darkness.</dd>
+      <dt>Criterion</dt><dd>In every repetition: the median response strength of the plants at least three times that of the substrate, and both the substrate and the continued-darkness hours below |t| = 2.</dd>
+      <dt>Result</dt><dd>Repetitions 1 and 3 pass (plant median |t| 3.8 and 4.7; substrate 0.1). Repetition 2 fails: the substrate itself responds (|t| 4.4). The dark-kept plant also shifts during light-on hours (|t| 1.3, 2.7 and 4.9). Post hoc, the response to light <em>offset</em> is strong and plant-specific: plant median |t| 14.2, 11.5 and 8.9, above 2 in 93 to 100% of channels, with all controls at 2.4 or less.</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span> as pre-registered, because the criterion required all three repetitions. The light-off response is biological, but that observation was made after the criterion and does not change the verdict. Lesson adopted as rule 14: with slow signals, every control is measured in the same windows and hours as the stimulus.</dd>
+    </dl>
+  </article>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/plant-light-response.svg" alt="Two dot plots of response strength by repetition. Light on: plants 3.8, 3.1 and 4.7; substrate 0.1, 4.4 and 0.1; dark-kept plant 1.3, 2.7 and 4.9. Light off: plants 14.2, 11.5 and 8.9; substrate 2.35, 2.03 and 0.39; dark-kept plant 0.29, 1.97 and 1.55." width="720" height="265"></div>
+    <figcaption><b>Study 13: lettuce voltage response to light.</b> At light onset, controls also move in repetitions 2 and 3, so the pre-registered test fails. At light offset (post hoc) the plants respond far above both controls. Median |t| across plant channels per repetition (9, 14 and 10 channels); development portion only. Data: Seitz et al. 2026.</figcaption>
+  </figure>
+
+  <article class="study" id="s14">
+    <div class="study-head"><span class="study-id">Study 14</span><h3>Does the plant anticipate dawn?</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>When dawn arrives every day at the same time after five hours of darkness, does the voltage begin to move toward the dawn response during the last hour of darkness?</dd>
+      <dt>Data</dt><dd>Experiment K: 12 dawns in development and 3 held out.</dd>
+      <dt>Comparison</dt><dd>First design: earlier hours of darkness, the substrate channel and the dark-kept plant. Second design: three sham dawns placed one, two and three hours earlier.</dd>
+      <dt>Criterion</dt><dd>A consistent pre-dawn shift in the direction of the dawn response, in all three repetitions, larger than in every control. In the second design only a positive finding could count, as fixed in advance, because sensitivity was known to be low.</dd>
+      <dt>Result</dt><dd>First design: the method check failed three times. Against the real background noise of the recordings, even a simulated anticipatory ramp of 5 mV, about five times the light response, was detected in only 4 of 30 simulations (13%), so the real pre-dawn windows were not inspected. Second design: the method check detected simulated ramps of 1, 2 and 5 mV in 30%, 47% and 63% of simulations, with 3 to 7% false alarms. Real data: −0.011 mV (p = 0.56).</dd>
+      <dt>Verdict</dt><dd><span class="v v-inc">Not detected</span>. A large anticipation (several millivolts) is unlikely; a small one cannot be excluded. Twelve dawns are not enough: a conclusive test needs weeks of recordings with a fixed light schedule.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s15">
+    <div class="study-head"><span class="study-id">Study 15</span><h3>Light history and expectation</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>(a) Does the intensity of the previous light pulse change the plant's response to the current one? The original authors report that prior exposure to several colours narrows the differences between them. (b) Does the plant respond when an expected hourly pulse fails to arrive?</dd>
+      <dt>Data</dt><dd>Experiment G: hourly light pulses at five intensities in shuffled order for 3 to 5.5 days, 20 plant channels and a plant kept in darkness. For (b), the 23 omitted pulses in the development portion of experiments G and K.</dd>
+      <dt>Comparison</dt><dd>Response predicted from the current intensity alone; the dark-kept plant as a negative control.</dd>
+      <dt>Criterion</dt><dd>A history effect consistent across plant channels and absent in the dark-kept plant.</dd>
+      <dt>Result</dt><dd>(a) The method check had 5% false alarms and detected a history effect of 0.2 standard deviations 95% of the time. Real data: median effect −0.017, positive in 9 of 20 channels (p = 0.82); dark-kept plant +0.126. (b) The method check produced 30% false alarms, because an omitted pulse always falls 60 minutes after a light-off, which confounds expectation with recovery; the real omissions were not inspected. Incidental observation from (a): the response depends consistently on the current intensity (median −0.20 standard deviations, same sign in 20 of 20 lit channels, p &lt; 0.0001; dark-kept plant +0.007), in line with the original report.</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span> for memory: an effect of 0.2 standard deviations or more is excluded. <span class="v v-not">Not run</span> for omission. In exploratory decoding, a single response identified the light colour above chance in two of three repetitions (35% and 40%, chance 20%) but intensity only inconsistently: the plant senses light on average, but a single event says little, and a photodiode does the same job perfectly.</dd>
+    </dl>
+  </article>
+
   <h2>Pilot studies</h2>
   <p class="prose">Pilots are short tests designed to stop an idea early. They follow the same rule (protocol frozen before the code is run) but use smaller or synthetic data.</p>
 
@@ -219,7 +284,7 @@
     <div>
       <h2>Cite this site</h2>
       <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
-      <p>Last updated 7 December 2026.</p>
+      <p>Last updated 8 December 2026.</p>
     </div>
   </div>
 </footer>

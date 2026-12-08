@@ -35,6 +35,7 @@ body {
   font-optical-sizing: auto;
 }
 img, svg, canvas { display: block; max-width: 100%; }
+img { height: auto; }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--human); outline-offset: 3px; border-radius: 2px; }

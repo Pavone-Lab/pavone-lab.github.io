@@ -81,18 +81,33 @@
         <tr><td>□ Marmoset retina</td><td>Ex vivo retina, 4 retinas, 1,157 cells</td><td>White-noise checkerboard; naturalistic movie</td><td>Sridhar … Gollisch 2025, G-Node doi:10.12751/g-node.t43ph1</td><td>CC-BY-4.0</td></tr>
         <tr><td><span style="color:#8f78c4">■</span> Mouse visual cortex</td><td>Awake mice, Neuropixels, 10 sessions</td><td>Intracortical electrical pulses</td><td>DANDI:000774, Hickman, Hughes, Sahai, Miles &amp; Denman 2025, bioRxiv 10.1101/2025.10.28.685195</td><td>CC-BY-4.0</td></tr>
         <tr><td><span style="color:#b8ad00">■</span> Human EEG</td><td>15 participants</td><td>Local–global auditory paradigm</td><td>OpenNeuro ds005429, Rutiku, Fiscone, Massimini &amp; Sarasso 2024, <i>Eur J Neurosci</i> 59:842</td><td>CC0</td></tr>
+        <tr><td><span style="color:#7fbf3f">■</span> Lettuce plants (<i>Lactuca sativa</i>)</td><td>Leaf–stem voltage, 3 recording systems of 8 channels, including no-plant and dark-kept controls</td><td>Programmed light: colours and intensities, hourly</td><td>Seitz, Pappert, Khanh &amp; Kaldenhoff 2026, <i>Agriculture</i> 16:2506; data Seitz 2026, Zenodo doi:10.5281/zenodo.23485724</td><td>CC-BY-4.0</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small prose">Screened for feasibility but not analysed: DANDI:001336 (Johnson &amp; Acha, human organoids with shell arrays; the stimulation varies only in amplitude between files) and DANDI:000563 (Allen Institute, temporal-barcode visual stimulation).</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Connectomes analysed in study 12 (wiring diagrams, not activity recordings)</caption>
+      <thead><tr><th>Organism</th><th>Coverage</th><th>Reference</th></tr></thead>
+      <tbody>
+        <tr><td>□ <i>Caenorhabditis elegans</i></td><td>Whole animal, chemical and electrical synapses</td><td>Cook et al. 2019, <i>Nature</i> 571:63</td></tr>
+        <tr><td>□ <i>Ciona intestinalis</i>, tadpole larva</td><td>Whole larval nervous system</td><td>Ryan, Lu &amp; Meinertzhagen 2016, <i>eLife</i> 5:e16962</td></tr>
+        <tr><td>□ <i>Platynereis dumerilii</i>, 3-day larva</td><td>Whole body</td><td>Verasztó, Jasek, Gühmann … Jékely 2025, <i>eLife</i> 13:RP97964</td></tr>
+        <tr><td>□ <i>Drosophila melanogaster</i>, larva</td><td>Whole brain</td><td>Winding et al. 2023, <i>Science</i> 379:eadd9330</td></tr>
+        <tr><td>□ <i>Drosophila melanogaster</i>, adult</td><td>Whole brain (FlyWire release 783), sampled subnetworks with predicted neurotransmitter signs</td><td>Dorkenwald et al. 2024 and Schlegel et al. 2024, <i>Nature</i> 634; signed connectivity as released by Shiu et al. 2024, <i>Nature</i> 634</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small prose">Connectomes were used as released by their authors; only derived summary statistics are reported here. Screened for feasibility but not analysed: DANDI:001336 (Johnson &amp; Acha, human organoids with shell arrays; the stimulation varies only in amplitude between files) and DANDI:000563 (Allen Institute, temporal-barcode visual stimulation).</p>
 
   <h2 id="status">Where the programme stands</h2>
   <div class="prose">
-    <p>Nine pre-registered studies and two pilot studies have been completed. Their results converge on three observations, each documented in the <a href="studies.html">study records</a>:</p>
+    <p>Thirteen pre-registered studies and two pilot studies have been completed. Their results converge on four observations, each documented in the <a href="studies.html">study records</a>:</p>
     <ol>
       <li>Biological recordings carry real, measurable structure: a stimulated culture mixes and briefly remembers its input, a retina adapts slowly to stimulus energy (exploratory, one retina), and the human brain responds to rare auditory patterns.</li>
       <li>In every computational test so far, a classical method (an artificial reservoir, a conventional model or a simple statistic) performs as well or better. In few-example learning, adding more artificial reservoir helps more than adding any biological component.</li>
       <li>For change-point detection, simple multiscale statistics (AUC 0.674) remain ahead of every biological variant tested (between 0.50 and 0.54).</li>
+      <li>Real wiring alone does not help. Five whole-animal connectomes used as reservoirs perform no better than a classical random reservoir, and never better than their own connections placed at random. A first extension beyond neurons, plant electrophysiology, found a plant-derived light response but no measurable sense of time.</li>
     </ol>
     <p>The most informative next step is data from human organoids that receive patterned stimulation and are recorded live over long periods. That is the design of the <a href="proposed-study.html">proposed study</a>.</p>
   </div>
@@ -112,7 +127,7 @@
     <div>
       <h2>Cite this site</h2>
       <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
-      <p>Last updated 7 December 2026.</p>
+      <p>Last updated 8 December 2026.</p>
     </div>
   </div>
 </footer>
