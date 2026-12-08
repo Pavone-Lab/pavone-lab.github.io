@@ -66,7 +66,7 @@
     </aside>
   </div>
 
-  <h2>Fourteen method rules</h2>
+  <h2>Twenty-four method rules</h2>
   <ol class="principles">
     <li><b>Margin before effort.</b> Measure the comparators first; do not spend a study on a task they already solve.</li>
     <li><b>One case does not decide.</b> A win must hold for the median unit and survive removal of the best unit; otherwise it is reported as fragile.</li>
@@ -82,11 +82,21 @@
     <li><b>Blend weights on unseen data.</b> Any weight that combines a trained model with another component is chosen on a segment the trained model has not seen; otherwise the trained model looks better than it is and the blend is biased toward it.</li>
     <li><b>A winnable case that is truly winnable.</b> The positive control of a method check must be able to win on the task actually measured (for example, a noisy oracle), not merely be larger.</li>
     <li><b>Slow controls on the same clock.</b> With slow signals, every control (a channel without the organism, an unstimulated organism) is measured in the same windows and at the same hours as the stimulus.</li>
+    <li><b>Test the null before trusting it.</b> A control is run on simulated data before use; one that can never reject is dropped. With rhythms, ask about phase, which has an honest null, before amplitude.</li>
+    <li><b>Know each column.</b> Before measuring, check what every channel really is and where the recording has gaps.</li>
+    <li><b>Match firing rates</b> before comparing neuron models, and run the positive and adversarial cases with the same matching.</li>
+    <li><b>Leave out the individual,</b> not the recording: all recordings of the same animal go to the same side of a split.</li>
+    <li><b>Usual permutation contrast.</b> Permutation tests are reported with free exchange of labels; any other contrast is reported alongside. A conclusion is scoped to the input actually used.</li>
+    <li><b>Compare every response with stimulus-free windows</b> of the same length before fixing the response window.</li>
+    <li><b>Measure a code fault before declaring its effect,</b> and make every analysis window end before the held-out cut, not merely start before it.</li>
+    <li><b>Read the dates</b> before treating sessions as days, and compare a model's level bias with the same bias in simple comparators.</li>
+    <li><b>Noise from the same period.</b> A response defined against a noise threshold uses noise measured in the same portion of the recording.</li>
+    <li><b>Subtract what would appear anyway.</b> When counting discoveries, always subtract what would have appeared without the stimulus.</li>
   </ol>
 
   <div class="prose">
     <h2>Mistakes we report</h2>
-    <p>Pre-registration only works if errors in the criteria are published, not quietly fixed. Examples from the log: a fixed spike-count threshold that made the test sessions of study 8 unmeasurable; a misreading of the stimulation protocol in study 8, corrected before the criterion was written; a separation method in study 6 whose verdict depended on the machine until it was stabilised; a miscalibrated "low light" condition in pilot 2, left uncorrected after the fact; a "winnable" positive control in study 12 that could not actually win, replaced by an oracle before any connectome was run; and, in study 14, a first design in which the reference window overlapped the measurement and penalised the very anticipation being tested, corrected before any real response was inspected.</p>
+    <p>Pre-registration only works if errors in the criteria are published, not quietly fixed. Examples from the log: a fixed spike-count threshold that made the test sessions of study 8 unmeasurable; a misreading of the stimulation protocol in study 8, corrected before the criterion was written; a separation method in study 6 whose verdict depended on the machine until it was stabilised; a miscalibrated "low light" condition in pilot 2, left uncorrected after the fact; a "winnable" positive control in study 12 that could not actually win, replaced by an oracle before any connectome was run; and, in study 14, a first design in which the reference window overlapped the measurement and penalised the very anticipation being tested, corrected before any real response was inspected; in study 19, a pre-registered amplitude control that could never reject, and recording gaps first counted as constant darkness; in study 17, a first confirmation that failed because the noise threshold came from an earlier part of the recording, reported as a failure and fixed in a new criterion before the held-out worms were opened; and, in an exploratory follow-up, a "surprise" measure that counted spontaneous activity as discovery.</p>
 
     <h2 id="workflow">How the work is done</h2>
     <p>Pavone Lab is a one-person research programme, started in December 2026. Every study is a secondary analysis of publicly released recordings; no tissue is cultured or recorded by the lab. Combined with AI-assisted implementation, this means a study can be designed, checked and completed in hours or days rather than months, which is why the safeguards below matter so much. Lorenzo Pavone formulates the questions and hypotheses, sets the rules of method, reviews every criterion before it is frozen and decides what each result means for the programme.</p>

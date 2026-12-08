@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Findings — Pavone Lab</title>
-<meta name="description" content="Exploratory finding of slow gain adaptation in marmoset retina under naturalistic stimulation, and cross-study observations from the Pavone Lab programme.">
+<meta name="description" content="Pair-specific signal propagation in C. elegans confirmed in held-out worms, slow gain adaptation in marmoset retina, and cross-study observations from the Pavone Lab programme.">
 <meta name="author" content="Lorenzo Pavone">
 <link rel="canonical" href="https://pavone-lab.github.io/findings.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pavone Lab">
 <meta property="og:title" content="Findings — Pavone Lab">
-<meta property="og:description" content="Exploratory finding of slow gain adaptation in marmoset retina under naturalistic stimulation, and cross-study observations from the Pavone Lab programme.">
+<meta property="og:description" content="Pair-specific signal propagation in C. elegans confirmed in held-out worms, slow gain adaptation in marmoset retina, and cross-study observations from the Pavone Lab programme.">
 <meta property="og:url" content="https://pavone-lab.github.io/findings.html">
 <meta property="og:image" content="https://pavone-lab.github.io/assets/fig/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -44,9 +44,41 @@
 <div class="page">
   <header class="page-head">
     <p class="kicker">Findings</p>
-    <h1>Slow gain adaptation in the marmoset retina</h1>
-    <p class="lede">An exploratory analysis found that retinal ganglion cells reduce their response after seconds of high stimulus energy, more strongly in parasol cells than in midget cells. The result is consistent with known retinal physiology. It comes from a single retina and is not a confirmatory result.</p>
+    <h1>What the data show so far</h1>
+    <p class="lede">One confirmed result, one exploratory result and the observations that run across all studies. The confirmed result is about how signals travel through a nervous system; none of the results so far shows a computational advantage for biology.</p>
   </header>
+
+  <div class="prose">
+    <h2 id="worm">Pair-specific signal propagation in <i>C. elegans</i></h2>
+  </div>
+  <div class="callout">
+    <p><strong>Status: confirmed in held-out worms, as an independent replication.</strong> Criterion frozen and externally reviewed before the test; second opening of the held-out worms, declared. The central observation was first reported by Randi et al. 2023; this is an independent confirmation under stricter controls, not a new discovery.</p>
+  </div>
+  <div class="with-aside">
+    <div class="prose">
+      <ul>
+        <li><strong>Each pair has a response of its own.</strong> When one identified neuron is stimulated, whether another responds depends partly on that specific pair. The pair component holds in worms the model never saw, after accounting for spontaneous activity, for how responsive the receiving neuron is in general and for how potent the stimulated neuron is: +0.0071 in per-worm AUC (+0.0039 to +0.0104), 21 of 25 worms, above 200 of 200 shuffles.</li>
+        <li><strong>It is small.</strong> Most of what can be predicted comes from each neuron's general behaviour; the pair adds a thin, reliable layer.</li>
+        <li><strong>Anatomy does not explain it.</strong> Adding the wiring diagram adds +0.0004 (−0.0014 to +0.0024), in line with the original report that functional propagation departs from anatomical wiring.</li>
+        <li><strong>The first attempt failed, and why matters.</strong> The first confirmation failed because background noise rises about 18% towards the end of each recording and the threshold had been set on the earlier part. Measuring noise in the same portion of the recording became a method rule.</li>
+        <li><strong>Memory helps to predict, not to explore</strong> (exploratory). What other worms teach about each pair is worth about 10 to 15 of a new worm's own stimuli, out of a typical 25. It does not help to choose which neuron to stimulate next.</li>
+      </ul>
+    </div>
+    <aside>
+      <p><b>Data.</b> Whole-brain calcium imaging with single-neuron optogenetic stimulation, Randi, Sharma, Dvali &amp; Leifer 2023, <i>Nature</i> 623:406. 85 development worms, 25 held out.</p>
+      <p><b>Details.</b> <a href="studies.html#s16">Study 16</a> and <a href="studies.html#s17">study 17</a>.</p>
+    </aside>
+  </div>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/celegans-propagation.svg" alt="Left: gains in per-worm AUC on 25 held-out worms with 95% intervals. Study 16 model over pair average +0.031; wiring added +0.004. Study 17 pair-specific response +0.007 (0.004 to 0.010); wiring added +0.0004. Right, exploratory: AUC with 0 to 15 of the worm's own stimuli, with and without memory of other worms." width="720" height="257"></div>
+    <figcaption><b>Signal propagation in <i>C. elegans</i>.</b> Left: gains on 25 held-out worms, 95% bootstrap intervals over worms. Right (exploratory, 64 development worms): with memory of other worms and no stimuli of its own, the model matches the model without memory after about 10 to 15 of the worm's own stimuli. Data: Randi et al. 2023.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2 id="retina">Slow gain adaptation in the marmoset retina</h2>
+    <p>An exploratory analysis found that retinal ganglion cells reduce their response after seconds of high stimulus energy, more strongly in parasol cells than in midget cells. The result is consistent with known retinal physiology. It comes from a single retina and is not a confirmatory result.</p>
+  </div>
 
   <div class="callout caution">
     <p><strong>Status: exploratory, single retina.</strong> This analysis was not pre-registered. It used only a development retina; the test retinas were not touched. It replicates across independent data segments of the same retina but could not be tested in a second retina, whose repeated responses to the movie are not reproducible across trials.</p>
@@ -89,6 +121,9 @@
       <li><strong>Simple statistics set a high bar for change detection.</strong> Multiscale statistics remain ahead of every biological variant tested, across retina, cortex and EEG (studies 7 to 9).</li>
       <li><strong>Input is the bottleneck.</strong> Twins fitted to spontaneous activity carry almost no information about an imposed input (study 5). The decisive data are recordings of organoids under rich, patterned stimulation.</li>
       <li><strong>Wiring is not the advantage.</strong> Reservoirs built from five complete connectomes, from nematode to fly, match a classical random reservoir and never beat their own connections placed at random. In the adult fly, how much inhibition the network has matters; where it sits does not (study 12).</li>
+      <li><strong>Function is not anatomy.</strong> In <i>C. elegans</i>, which neuron responds to which is partly specific to the pair and transfers across individuals, but the wiring diagram adds almost nothing to predict it (studies 16 and 17). The same holds for computing: real wiring used as a reservoir is no better than rearranged wiring (study 12).</li>
+      <li><strong>Living systems repeat themselves but forget fast.</strong> A stimulated culture gives each pattern its own, highly repeatable response, with no visible effect of its prior state; it fatigues over a session (study 18). A simulated spiking network forgets its input within tens of milliseconds whatever its neuron model (study 20).</li>
+      <li><strong>Real clocks are hard to read.</strong> The master circadian clock of a rodent keeps its phase in the dark and switches on with movement, but as a readout of the time it does worse than the animal's own behaviour (study 19, exploratory).</li>
       <li><strong>A slow living sensor, not a clock.</strong> Lettuce plants respond to light in a way the equipment does not, and their response tracks intensity on average, but they show no detectable anticipation of dawn and no memory of the previous light (studies 13 to 15).</li>
     </ol>
   </div>

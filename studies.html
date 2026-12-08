@@ -44,7 +44,7 @@
 <div class="page">
   <header class="page-head">
     <p class="kicker">Study records</p>
-    <h1>Thirteen pre-registered studies and two pilots</h1>
+    <h1>Sixteen pre-registered studies, two exploratory studies and two pilots</h1>
     <p class="lede">Each record states the question, the data, what was compared, the criterion fixed before any result was inspected, the result and the verdict. Intervals are 95% bootstrap confidence intervals over the independent unit (culture, retina, session or participant) unless stated otherwise.</p>
   </header>
 
@@ -66,12 +66,17 @@
         <tr><td><a href="#s13">13</a></td><td>Is a plant's voltage response to light biological?</td><td>Lettuce plants</td><td><span class="v v-fail">Fail</span> at light-on; light-off response is plant-derived (post hoc)</td></tr>
         <tr><td><a href="#s14">14</a></td><td>Does the plant anticipate a fixed dawn?</td><td>Lettuce plants</td><td><span class="v v-inc">Not detected</span> (low sensitivity)</td></tr>
         <tr><td><a href="#s15">15</a></td><td>Does the previous light change the response to the next, and does an omitted pulse register?</td><td>Lettuce plants</td><td><span class="v v-fail">Fail</span> (memory); <span class="v v-not">Not run</span> (omission)</td></tr>
+        <tr><td><a href="#s16">16</a></td><td>Knowing which neuron was stimulated, can we predict which others respond in an unseen worm?</td><td><i>C. elegans</i>, whole-brain activity</td><td><span class="v v-pass">Pass</span>; wiring diagram helps little</td></tr>
+        <tr><td><a href="#s17">17</a></td><td>Does each neuron pair have its own response, beyond spontaneous activity and each neuron's general behaviour?</td><td><i>C. elegans</i>, whole-brain activity</td><td><span class="v v-fail">Fail</span> at first confirmation; <span class="v v-pass">Pass</span> in held-out worms</td></tr>
+        <tr><td><a href="#s18">18</a></td><td>Does a stimulated culture repeat its response, and does its prior state change it?</td><td>Rat cultures, stimulated</td><td><span class="v v-pass">Pass</span> (repeats); <span class="v v-fail">Fail</span> (state effect)</td></tr>
+        <tr><td><a href="#s19">19</a></td><td>Does the master circadian clock keep time in darkness, and can its activity tell the time?</td><td>Grass rat clock (SCN)</td><td><span class="v v-inc">Exploratory</span></td></tr>
+        <tr><td><a href="#s20">20</a></td><td>Do more realistic neuron models change a spiking network's dynamics and memory?</td><td>Simulation</td><td><span class="v v-inc">Exploratory</span>; memory far below a classical reservoir</td></tr>
         <tr><td><a href="#p1">P1</a></td><td>Do retinal adaptation parameters reduce false alarms in monitoring?</td><td>Marmoset retina</td><td><span class="v v-fail">Fail</span></td></tr>
         <tr><td><a href="#p2">P2</a></td><td>Can a retina teach a vision model robustness to lighting?</td><td>Marmoset retina</td><td><span class="v v-not">Not run</span> (method check failed)</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small prose">Study numbering follows the internal programme log; study 1 was data acquisition and curation, and study 11 was a feasibility screen of DANDI:001336 that stopped before analysis (see the <a href="programme.html#data">programme page</a>). Verdicts: <span class="v v-pass">Pass</span> met the pre-registered criterion. <span class="v v-fail">Fail</span> did not. <span class="v v-inc">Not confirmed</span> / <span class="v v-inc">Not detected</span> the effect was neither confirmed nor excluded. <span class="v v-not">Not run</span> the study stopped at a pre-registered checkpoint.</p>
+  <p class="small prose">Study numbering follows the internal programme log; study 1 was data acquisition and curation, and study 11 was a feasibility screen of DANDI:001336 that stopped before analysis (see the <a href="programme.html#data">programme page</a>). Verdicts: <span class="v v-pass">Pass</span> met the pre-registered criterion. <span class="v v-fail">Fail</span> did not. <span class="v v-inc">Not confirmed</span> / <span class="v v-inc">Not detected</span> the effect was neither confirmed nor excluded. <span class="v v-not">Not run</span> the study stopped at a pre-registered checkpoint. <span class="v v-inc">Exploratory</span> the analysis plan was written before the data were inspected, but there was no confirmatory test; results describe, they do not decide.</p>
 
   <article class="study" id="s2">
     <div class="study-head"><span class="study-id">Study 2</span><h3>Digital twins of spontaneous activity</h3></div>
@@ -244,6 +249,75 @@
       <dt>Criterion</dt><dd>A history effect consistent across plant channels and absent in the dark-kept plant.</dd>
       <dt>Result</dt><dd>(a) The method check had 5% false alarms and detected a history effect of 0.2 standard deviations 95% of the time. Real data: median effect −0.017, positive in 9 of 20 channels (p = 0.82); dark-kept plant +0.126. (b) The method check produced 30% false alarms, because an omitted pulse always falls 60 minutes after a light-off, which confounds expectation with recovery; the real omissions were not inspected. Incidental observation from (a): the response depends consistently on the current intensity (median −0.20 standard deviations, same sign in 20 of 20 lit channels, p &lt; 0.0001; dark-kept plant +0.007), in line with the original report.</dd>
       <dt>Verdict</dt><dd><span class="v v-fail">Fail</span> for memory: an effect of 0.2 standard deviations or more is excluded. <span class="v v-not">Not run</span> for omission. In exploratory decoding, a single response identified the light colour above chance in two of three repetitions (35% and 40%, chance 20%) but intensity only inconsistently: the plant senses light on average, but a single event says little, and a photodiode does the same job perfectly.</dd>
+    </dl>
+  </article>
+
+  <h2 id="worm">Whole-brain activity in <i>C. elegans</i></h2>
+  <p class="prose">The nematode <i>C. elegans</i> is one of the few animals in which single identified neurons can be stimulated one at a time while the activity of most of the brain is recorded. Neuron names are shared across individuals, so what is learned in one worm can be tested in another. Both studies use the whole-brain calcium imaging of Randi et al. 2023, in which one neuron at a time was activated optogenetically about every 31 seconds. Development used 88 worms; 25 worms were held out.</p>
+
+  <article class="study" id="s16">
+    <div class="study-head"><span class="study-id">Study 16</span><h3>Predicting signal propagation in an unseen worm</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Knowing which neuron was stimulated, can a model predict which other neurons respond in a worm it has never seen, better than the average response of that pair in previous worms? Does the anatomical wiring diagram add anything?</dd>
+      <dt>Data</dt><dd>Randi et al. 2023: 1,866 valid stimuli from 85 development worms (first 80% of each recording) and 616 from the 25 held-out worms, opened once.</dd>
+      <dt>Comparison</dt><dd>Average response of the pair in other worms; the same model with no wiring information, with the real wiring diagram (Witvliet et al. 2021) and with the diagram shuffled 20 times; wiring alone.</dd>
+      <dt>Criterion</dt><dd>A gain of at least +0.02 in per-worm AUC over the pair average. The wiring helps only if it beats both the model without wiring and the shuffled diagrams.</dd>
+      <dt>Result</dt><dd>Held-out worms: 0.567 against 0.536 for the pair average, +0.031 (+0.018 to +0.049), 22 of 25 worms; without the single largest contributor, +0.024. Real wiring over no wiring: +0.004 (+0.001 to +0.008), 15 of 25; over shuffled diagrams, only +0.001. Pairs never seen before: the average knows nothing (0.500); the model reaches 0.522.</dd>
+      <dt>Verdict</dt><dd><span class="v v-pass">Pass</span>; the wiring diagram helps little. Caveat: with the 30-second response window fixed in the criterion, a "response" was almost as frequent when the stimulation failed (71%) as when it worked (73%). The label was mostly spontaneous activity, and the gain came mainly from knowing which neurons are active in general and from not trusting pairs seen only a few times. That limitation motivated study 17. Two code issues later reported by an external reviewer were measured in the data: one never acted, the other touched 1.9% of stimuli; without them the gain is +0.031 (+0.022 to +0.040) in validation and the verdicts do not change.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s17">
+    <div class="study-head"><span class="study-id">Study 17</span><h3>Pair-specific propagation, beyond spontaneous activity</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>With a response window short enough to separate evoked from spontaneous activity, and accounting for how active the responding neuron is on its own, how responsive it is to any stimulation and how potent the stimulated neuron is in general, does knowing the specific pair (which neuron was stimulated, which one responded) still improve prediction in unseen worms? Does the wiring diagram explain it?</dd>
+      <dt>Data</dt><dd>Same dataset. Exploration: 85 development worms, 116,053 stimulus–neuron cases. First confirmation: final 20% of the development recordings (65 worms, 255 stimuli). Held-out test: 25 worms, 573 stimuli, 37,988 cases.</dd>
+      <dt>Comparison</dt><dd>The same model without pair information; the model with the identity of the stimulated neuron shuffled within each worm (200 times); the model with the wiring diagram added.</dd>
+      <dt>Criterion</dt><dd>Pair gain in per-worm AUC with its interval above zero, and above at least 190 of the 200 shuffles. Criteria reviewed by an independent AI model before each confirmation.</dd>
+      <dt>Result</dt><dd>A 10-second window separates the evoked response: 44% of neurons "respond" after a stimulus against 33% in stimulus-free windows of the same length (73% against 67% with 30 seconds). Exploration: +0.0073 (+0.0046 to +0.0110). First confirmation, final 20%: −0.001 (−0.004 to +0.002), 29 of 65 worms. Background noise rises about 18% towards the end of the recordings, and the threshold, measured on the earlier portion, counted noise as response. A new criterion, with the noise threshold measured in the same portion of each recording, was frozen and reviewed before the held-out worms were opened: +0.0071 (+0.0039 to +0.0104), 21 of 25 worms, above 200 of 200 shuffles. Wiring: +0.0004 (−0.0014 to +0.0024).</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span> at the first confirmation; <span class="v v-pass">Pass</span> in the held-out worms, below the +0.01 level set in advance for a larger effect. The effect is small and the wiring diagram does not explain it. Caveats: this was the second opening of the held-out worms (the first was study 16), declared in advance; the design changed after a failed confirmation, though before the test was opened; one computing environment. <b>Prior work:</b> Randi et al. 2023 already reported that signal propagation in <i>C. elegans</i> is pair-specific and departs from the anatomical wiring, with a role for extrasynaptic neuropeptide signalling. This study is an independent confirmation under stricter controls, not a new discovery.</dd>
+      <dt>Exploratory follow-ups</dt><dd>On development data only, so they confirm nothing. (a) On the same future stimuli of 64 worms, pair memory learned in other worms is worth about 13 of the worm's own stimuli (between 10 and 15, out of a typical 25 per worm). (b) Using that memory to choose which neuron to stimulate first did not find more responses (+1.5%, not different from chance order). Its apparent advantage at finding "surprises", 2.7 times chance, disappeared once each neuron's spontaneous activity was subtracted. Memory across individuals helps to predict, not to explore.</dd>
+    </dl>
+  </article>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/celegans-propagation.svg" alt="Left: gains in per-worm AUC on 25 held-out worms with 95% intervals. Study 16 model over pair average +0.031 (0.018 to 0.049); wiring added +0.004 (0.001 to 0.008). Study 17 pair-specific response +0.007 (0.004 to 0.010); wiring added +0.0004 (−0.0014 to 0.0024). Right, exploratory: AUC with 0, 5, 10 and 15 of the worm's own earlier stimuli, without pair memory 0.615, 0.616, 0.618, 0.622; with memory of other worms 0.620, 0.622, 0.623, 0.627." width="720" height="257"></div>
+    <figcaption><b>Studies 16 and 17: signal propagation in <i>C. elegans</i>.</b> Left: gains on the 25 held-out worms with 95% bootstrap intervals over worms. Knowing which neuron was stimulated predicts responses in unseen worms, and a small pair-specific component survives strict controls; the wiring diagram adds almost nothing. Right (exploratory, 64 development worms, same future stimuli for every curve): memory from other worms with no stimuli of the worm's own matches about 10 to 15 of its own stimuli. Data: Randi et al. 2023.</figcaption>
+  </figure>
+
+  <h2 id="followups">Follow-up and exploratory studies</h2>
+
+  <article class="study" id="s18">
+    <div class="study-head"><span class="study-id">Study 18</span><h3>Does a stimulated culture repeat itself?</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Follow-up to study 3, proposed by an external reviewer. (a) Does the same stimulation pattern evoke the same response in later sessions? (b) Does the culture's activity just before a stimulus change the response? (c) Was the amplitude error of the study 3 twin a matter of scale?</dd>
+      <dt>Data</dt><dd>DANDI:001611: 85 sessions from 9 cultures. The ten sessions of each culture were recorded the same day, about 8.6 minutes apart, so "repeat" means minutes later, not another day. Development portion only; the held-out portion was not touched.</dd>
+      <dt>Comparison</dt><dd>(a) Each session against the average of the others, after removing slow trends, against shuffled sessions. (b) Pattern-and-history model with and without pre-stimulus activity, and with that activity shuffled; artificial reservoir, conventional network and average response. (c) The twin, an uncoupled twin, a linear rule and the average response, each with and without a single volume adjustment.</dd>
+      <dt>Criterion</dt><dd>Fixed before inspection. The method check passed: a history effect of 10% of the residual variance was detected 8 times in 10, one of 2% never.</dd>
+      <dt>Result</dt><dd>(a) Median similarity per culture 0.50 to 0.96, against 0.15 to 0.17 for shuffled sessions; the other sessions explain 80% of the variance, 9 of 9 cultures. (b) Adding pre-stimulus activity makes prediction 3% worse (−0.011, −0.020 to −0.003) and ties with its shuffled version. (c) The volume adjustment cuts the twin's level error from 76% to 13.5%, but every comparator also overshot, down to the average response (81%), because the culture responds less over a session. With the adjustment, the twin ties every comparator.</dd>
+      <dt>Verdict</dt><dd><span class="v v-pass">Pass</span> for repeatability; <span class="v v-fail">Fail</span> for a state effect; the study 3 verdict stands. Over minutes, the stimulated culture behaves like a fixed filter that fatigues: each pattern has its own response and repeats it.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s19">
+    <div class="study-head"><span class="study-id">Study 19</span><h3>The master clock in the dark</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Does multiunit activity in the suprachiasmatic nucleus (SCN), the brain's master circadian clock, keep its daily phase without light? How does it relate to behaviour, and can it tell the time of day?</dd>
+      <dt>Data</dt><dd>Caputo et al. 2025: chronic single-electrode SCN recordings in a diurnal rodent, the grass rat <i>Arvicanthis</i>, with locomotion, under light–dark cycles and constant darkness. 16 development recordings from 15 animals; 4 animals held out and not opened. Licence CC-BY-NC-ND: only derived results are reported.</dd>
+      <dt>Comparison</dt><dd>Phase in darkness against the phase under light (exact permutation across animals); activity after movement onset against quiet control moments; time-of-day readout from SCN activity, from locomotion and from both, leaving one animal out (chance error 6 hours).</dd>
+      <dt>Result</dt><dd>In constant darkness the rhythm stays within 3 hours of its phase under light in 6 of 8 animals (median 0.75 h; p = 0.036 for the median, 0.071 for the count). When the animal starts moving, SCN activity rises within 10 seconds and stays elevated for about 15 minutes (11 of 13 animals; the opposite sign in the 2 animals of an older recording system). Median error telling the time with light: SCN activity 4.2 h, locomotion 3.8 h, both 3.5 h.</dd>
+      <dt>Verdict</dt><dd><span class="v v-inc">Exploratory</span>. A real clock with moderate evidence, read through a noisy electrode that is mixed with behaviour: as a clock to read, it does worse than watching the animal move. An amplitude test in the original plan could never reject (it is unaffected by the time shifts used as its control) and was dropped; the phase test is reported instead.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s20">
+    <div class="study-head"><span class="study-id">Study 20</span><h3>Simple versus realistic neurons in a spiking network</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>In simulation: does replacing simple integrate-and-fire neurons with neurons that adapt (adaptive exponential model) or with Hodgkin–Huxley neurons change a spiking network's dynamics and its memory, at the same firing rate?</dd>
+      <dt>Data</dt><dd>Simulated networks (NEST simulator); no recordings. Firing rate matched across models at about 5 Hz.</dd>
+      <dt>Comparison</dt><dd>The same network with simple neurons; four dynamics descriptors (regularity, bursting, synchrony, rate); memory capacity against a classical artificial reservoir.</dd>
+      <dt>Result</dt><dd>Adapting neurons change 3 of 4 descriptors (more regular, less bursty, less synchronous); Hodgkin–Huxley 2 of 4; the adaptive model without adaptation 1 of 4. Memory capacity (maximum 15): simple 0.12, adapting 0.35, Hodgkin–Huxley 0.39, classical reservoir 12.4. Reading only the neurons that receive the input: 0.12 to 0.27. The signal enters but is forgotten within about 20 ms; the adaptation trace lives in a slow internal variable (0.82 when read directly), not in the spikes.</dd>
+      <dt>Verdict</dt><dd><span class="v v-inc">Exploratory</span>. The neuron model matters for dynamics, not for memory. An external review found the comparison unbalanced (noisy input identical for all neurons, against clean and varied input for the reservoir); a balanced design has not been run.</dd>
     </dl>
   </article>
 
