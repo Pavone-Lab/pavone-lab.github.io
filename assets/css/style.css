@@ -178,3 +178,12 @@ tr.best td { font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 @media print { .site-header, .hero canvas, .site-footer { display: none; } body { background: #fff; } }
+
+/* Key finding feature (10 Dec 2026) */
+.feature a { display: block; color: var(--panel-ink); text-decoration: none; background: var(--panel); border-left: 4px solid var(--eeg); padding: 1.4rem 1.6rem; margin: 0 0 2.5rem; border-radius: 3px; }
+.feature a:hover { background: #111d28; }
+.feature .kicker { font-family: var(--sans); font-size: .82rem; color: var(--eeg); margin: 0 0 .4rem; }
+.feature h2 { color: #fff; margin: 0 0 .5rem; }
+.feature p { max-width: var(--measure); margin: 0; }
+.feature p + h2 + p { color: var(--panel-ink); }
+td code { font-size: .72rem; word-break: break-all; }

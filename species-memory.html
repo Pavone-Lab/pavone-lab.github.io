@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key finding: a memory of the species — Pavone Lab</title>
+<meta name="description" content="A population map learned from other people's brain responses helps read a new person with little or no data, confirmed in four held-out tests under pre-registered criteria.">
+<meta name="author" content="Lorenzo Pavone">
+<link rel="canonical" href="https://pavone-lab.github.io/species-memory.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pavone Lab">
+<meta property="og:title" content="Key finding: a memory of the species — Pavone Lab">
+<meta property="og:description" content="A population map learned from other people's brain responses helps read a new person with little or no data, confirmed in four held-out tests under pre-registered criteria.">
+<meta property="og:url" content="https://pavone-lab.github.io/species-memory.html">
+<meta property="og:image" content="https://pavone-lab.github.io/assets/fig/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/fig/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="4" fill="#0c141d"/>
+<g fill="#56b4e9"><rect x="6" y="7" width="2" height="4"/><rect x="13" y="7" width="2" height="4"/><rect x="22" y="7" width="2" height="4"/>
+<rect x="9" y="13" width="2" height="4"/><rect x="14" y="13" width="2" height="4"/><rect x="15" y="13" width="2" height="4" opacity=".6"/><rect x="18" y="13" width="2" height="4"/>
+<rect x="5" y="19" width="2" height="4"/><rect x="15" y="19" width="2" height="4"/><rect x="16" y="19" width="2" height="4"/><rect x="24" y="19" width="2" height="4"/></g></svg><span class="brand-name">Pavone Lab</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="species-memory.html" aria-current="page">Key finding</a>
+      <a href="programme.html">Programme</a>
+      <a href="studies.html">Studies</a>
+      <a href="findings.html">Findings</a>
+      <a href="figures.html">Figures</a>
+      <a href="proposed-study.html">FinalSpark study</a>
+      <a href="methods.html">Methods</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="lang-link" href="https://pavone-lab-github-io.translate.goog/species-memory.html?_x_tr_sl=en&amp;_x_tr_tl=es&amp;_x_tr_hl=es" lang="es">Leer en español</a>
+  </div>
+</header>
+<main id="main">
+<div class="page">
+  <header class="page-head">
+    <p class="kicker">Key finding · confirmed on held-out people · 10 December 2026</p>
+    <h1>A memory of the species: what other brains teach a new one</h1>
+    <p class="lede">A map learned from other people's brain responses lets a model read a person it has never seen, with few or none of that person's own recordings. It held in four held-out tests, each opened once under a criterion frozen in advance, and it is the first component to enter the programme's system.</p>
+  </header>
+
+  <dl class="status" aria-label="Finding at a glance">
+    <div><dt>Held-out tests passed</dt><dd>4 of 4, in three datasets (scalp EEG and intracranial recordings)</dd></div>
+    <div><dt>New people never used to build anything</dt><dd>37 (9 patients, 28 healthy volunteers)</dd></div>
+    <div><dt>With no data from the new person</dt><dd>AUC 0.756 against 0.663 for the best simple rival (25 people)</dd></div>
+  </dl>
+
+  <div class="with-aside">
+    <div class="prose">
+      <h2 style="margin-top:0">The question</h2>
+      <p>Pavone Lab began by asking whether living neural tissue can compute something that artificial systems cannot. Most answers so far have been no: cultures, organoids, retinas and connectomes did not beat size-matched artificial controls (see <a href="studies.html">the study records</a>). One idea survived, in a different form. Evolution has tuned every human brain to respond to the world in broadly similar ways. If that shared tuning can be measured in some people, it should work as a ready-made lens for the next person, saving the data a machine would otherwise need to learn them from scratch.</p>
+      <p>We call this lens a <b>population map</b>: for each place and moment in the brain's response, how other people responded. We asked whether it helps a model read a new person better than the strongest simple rival we could build from the same population, and whether it survives controls that keep everything except "which brain area and which moment".</p>
+    </div>
+    <aside>
+      <p><b>In one sentence.</b> The map of other brains stands in for data a new person has not yet given; in exploratory work it was worth about 40 of that person's own examples.</p>
+      <p><b>What it is not.</b> It is not tissue computing, and it is not a diagnostic tool. Transfer between people is known in brain–computer interfaces; what is new here is the strength of the comparison and the measured limits.</p>
+    </aside>
+  </div>
+
+  <div class="prose">
+    <h2>What the held-out tests show</h2>
+    <ul>
+      <li><strong>Intracranial stimulation (SEEG), 9 new patients.</strong> Knowing how other patients responded when the same brain region was stimulated predicts which contacts will respond in a new patient, beyond distance and current, with <em>no</em> pulses from that patient: +0.018 AUC (95% CI +0.004 to +0.032), better in 8 of 9 patients, and better than all 100 hard controls that shuffle the map within each patient.</li>
+      <li><strong>Auditory EEG (ds003061), 3 new people.</strong> With 10 of their own rare trials, the map beat a textbook P300 template by +0.040 and the best three-parameter template fitted on the same population by +0.023, in 3 of 3 people.</li>
+      <li><strong>Visual EEG (ERP CORE P3), 25 new people.</strong> The largest test. With no data from the new person, the map reached 0.756 AUC against 0.663 for the best population template (+0.094, +0.057 to +0.130; 21 of 25 people; Wilcoxon p = 0.00002). With 10 own rare trials, +0.044 (+0.023 to +0.065; 18 of 25; p = 0.0003), and it beat all 20 controls that shuffle the map in time.</li>
+      <li><strong>A different response, same 25 people (ERP CORE N170, faces against cars).</strong> The packaged module, the <em>species-memory kit</em>, mixes the map with the person's own data and decides by itself how much to trust each. Every rule was fixed on 15 development people. On the 25 new people it beat the map alone (+0.017, 17 of 25), a fixed 1:1 mix (+0.029, 19 of 25), and a conventional classifier (+0.105, 22 of 25). The same kit with a random map was no better than the conventional classifier (−0.001), so the gain comes from the map, not from the machinery.</li>
+    </ul>
+  </div>
+
+  <figure>
+    <div class="panel"><a href="assets/fig/maps-confirmed.svg"><img src="assets/fig/maps-confirmed.svg" alt="Dot plot of per-person gains in AUC from the population map in four held-out tests. SEEG, 9 patients, no own pulses: mean +0.018, 8 of 9 above zero. EEG ds003061, 3 people, 10 own trials: +0.023, 3 of 3. ERP CORE P3, 25 people, no own trials: +0.094, 21 of 25. ERP CORE P3, 25 people, 10 own trials: +0.044, 18 of 25." width="673" height="323"></a></div>
+    <figcaption><b>Each dot is one person the model had never seen.</b> Gain in AUC from the map of other people over the pre-registered simple rival (SEEG: distance and current; EEG: the best three-parameter template fitted on the same population). White bars: mean and t 95% interval over people. For the three ds003061 people the interval over people touches zero; the pre-registered interval, over trials and calibration draws, was +0.009 to +0.037. Data: Parmigiani et al. 2022; OpenNeuro ds003061; ERP CORE (Kappenman et al. 2021).</figcaption>
+  </figure>
+
+  <div class="with-aside">
+    <div class="prose">
+      <h2>From a finding to a working part</h2>
+      <p>A map that helps is not yet a component. The species-memory kit turns it into one: it gives a small reading model the map of the population, then shifts weight towards the new person's own data as that data accumulates. In exploratory work on spent data, the map was worth about 40 of a person's own examples (95% range 22 to 90), and it kept improving as more people were added to it, from 0.670 AUC with 3 people to 0.772 with 39.</p>
+      <p>The kit was then confirmed on a response it had never been built for. It is the first and, so far, only module accepted into the programme's system under the rule that a part enters only if it improves performance on unseen data against artificial controls.</p>
+    </div>
+    <aside>
+      <p><b>Rivals in the N170 test.</b> The map alone; a fixed 1:1 mix; a conventional shrinkage classifier on the person's own data; the best of 612 three-parameter templates with the same mixing; an artificial reservoir; and the kit with a random map.</p>
+      <p><b>Ceiling.</b> A mixing weight chosen with the test data itself (cheating on purpose) would add only 0.010 to 0.014: the pre-set rule captures almost all of it.</p>
+    </aside>
+  </div>
+
+  <figure>
+    <div class="panel"><a href="assets/fig/species-memory-n170.svg"><img src="assets/fig/species-memory-n170.svg" alt="Line chart of mean AUC against the number of own face trials, 25 held-out people. The species-memory kit starts at 0.744 with no own data and rises to 0.772 with 15 trials, above the map alone (0.744), a fixed 1:1 mix (0.635 to 0.763), a conventional classifier (0.501 to 0.698), a random map with the same mixing (equal to the conventional classifier) and an artificial reservoir (0.549 to 0.643)." width="603" height="345"></a></div>
+    <figcaption><b>The species-memory kit on 25 new people (ERP CORE N170, faces against cars).</b> Mean AUC over people. Shaded bands are the spread between people (t 95% interval) for the kit and the conventional classifier; the pre-registered comparisons are paired within each person. All weights were fixed on 15 other people before the test was opened.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>Where the map stops working</h2>
+    <p>We spent as much effort trying to break the finding as confirming it. The limits are as clear as the result. The map belongs to a <b>task, a laboratory and a recording method</b>. Built from an auditory study and moved to another laboratory, it did not beat a simple template, neither with a visual task nor with the same sound task. Built from the P3 and applied to the mismatch response of the very same people, it did worse than a template. On surface grids (ECoG), a map of brain regions barely added anything to distance (+0.0009 AUC). Inside a study and a task, it works; outside, a new map has to be learned.</p>
+  </div>
+
+  <figure>
+    <div class="panel"><a href="assets/fig/maps-scope.svg"><img src="assets/fig/maps-scope.svg" alt="Dot plot of the gain of the map over the best simple rival. Within a study and task, held out: ERP CORE P3 +0.044, N170 kit +0.017, SEEG +0.018, all above zero. Moved elsewhere, development data: other lab same sound task +0.033 with an interval crossing zero; other lab visual task −0.042; same people other task −0.050; ECoG +0.0009." width="617" height="323"></a></div>
+    <figcaption><b>Where the map travels.</b> Filled dots: held-out tests. Open dots: development data only (those held-out sets were left unopened because development did not pass). Bars are 95% intervals where the study computed one. Studies <a href="studies.html#s31">31</a>, <a href="studies.html#s32">32</a>, <a href="studies.html#s33">33</a>, <a href="studies.html#s34">34</a>, <a href="studies.html#s35">35</a> and <a href="studies.html#s37">37</a>.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2 id="evidence">The evidence</h2>
+    <p>Every claim on this page can be checked against the per-person results below. Each criterion was written, reviewed by a second AI system, and sealed with a SHA-256 fingerprint before the held-out data were read; the fingerprints were checked again after the test, and none had changed. The criterion documents contain unpublished method details; they are available to reviewers and editors on request, and anyone holding a copy can confirm it matches the fingerprint published here.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Pre-registration ledger of the four held-out tests</caption>
+      <thead><tr><th>Test</th><th>Criterion fingerprint (SHA-256)</th><th>Sealed</th><th>Held-out data opened</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td>SEEG and EEG ds003061 (<a href="studies.html#s30">study 30</a>)</td><td><code>2d009f2cfaf6fbc539652f1432afeccbe9f12ec3d15afd8590890b90e4e250ae</code></td><td>9 Dec 2026, before opening</td><td>Once, 10 Dec ≈ 02:30 UTC</td><td><span class="v v-pass">Confirmed</span> (both)</td></tr>
+        <tr><td>ERP CORE P3, 25 people (<a href="studies.html#s32">study 32</a>)</td><td><code>f7637a15b34d292ebc67ee152173d2d10f12261245ddf48c306be266f1f56386</code></td><td>10 Dec, 04:08:52 UTC; sealed copy stored off-site before opening</td><td>Once, 04:09–04:20 UTC</td><td><span class="v v-pass">Confirmed, strong</span></td></tr>
+        <tr><td>ERP CORE N170 kit, 25 people (<a href="studies.html#s37">study 37</a>)</td><td><code>0a91970667f62e2a26c3f6adae1c2d25285fed88481c8e8f79770097e5c2f496</code><br><span class="small">decision rule <code>12481141522803458474c9843e9b2f902f4989d8cb317718a085feb6b98ed0c1</code></span></td><td>10 Dec; sealed copy stored off-site at 18:01:36 UTC</td><td>Once, 18:01–18:28 UTC; 22 of 22 fingerprints verified afterwards</td><td><span class="v v-pass">Confirmed</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <h3>Per-person results (CSV)</h3>
+    <ul>
+      <li><a href="assets/data/seeg_heldout_per_patient.csv" download>SEEG, 9 held-out patients</a>: AUC with distance only, with the map, and the mean of 100 hard controls, for 0, 1, 2 and 4 own pulses.</li>
+      <li><a href="assets/data/eeg_ds003061_heldout_per_person.csv" download>EEG ds003061, 3 held-out people</a>: own data only, map, textbook and population templates, map with no own data, shuffled map.</li>
+      <li><a href="assets/data/erpcore_p3_heldout_per_person.csv" download>ERP CORE P3, 25 held-out people</a>: study map, best population template, textbook template, map from another laboratory, at 0, 5 and 10 own rare trials.</li>
+      <li><a href="assets/data/erpcore_n170_kit_heldout_per_person.csv" download>ERP CORE N170 kit, 25 held-out people</a>: every model of the figure above at 0, 2, 5, 10 and 15 own face trials.</li>
+    </ul>
+    <p class="small">The files hold derived scores only (AUC per person); no recordings are redistributed. Person identifiers are those of the public datasets.</p>
+
+    <h3>Honest limits</h3>
+    <ul>
+      <li>Effects are modest in intracranial data (+0.018 AUC) and the ds003061 test had only 3 people. The 25-person tests carry most of the weight.</li>
+      <li>In the P3 test, the count of people favouring the map (18 of 25) met the pre-set threshold exactly. One person (sub-006) has an inverted response and stays in, as no rule existed to exclude anyone.</li>
+      <li>Most of the advantage comes from outside the classic P300 window (300–600 ms): what transfers is the whole response to a rare event, not the P300 alone.</li>
+      <li>Two of the confirmations reused people already spent once (the same 25 ERP CORE volunteers for P3 and N170, different responses and different sealed criteria).</li>
+      <li>All analyses are offline, on public data. No live system has been built yet.</li>
+    </ul>
+
+    <h3>Data and credit</h3>
+    <p class="small">Parmigiani, S. et al. 2022, SEEG single-pulse stimulation, OSF WSGZP (CC BY-NC-SA; non-commercial use). OpenNeuro ds003061, auditory oddball (CC0). Kappenman, E. S., Farrens, J. L., Zhang, W., Stewart, A. X. &amp; Luck, S. J. 2021, ERP CORE, <i>NeuroImage</i> 225:117465 (OSF etdkz, CC BY-SA 4.0). Limit tests also used OpenNeuro ds003490 (Cavanagh et al.) and ds004080 (van Blooijs et al. 2023, <i>Nat Neurosci</i>).</p>
+  </div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <div>
+      <h2>Pavone Lab</h2>
+      <p>Independent research on biological neural dynamics as computational substrates. Buenos Aires, Argentina.</p>
+      <p>Analysis code, pre-registration documents and intermediate results are maintained in a private repository. Researchers interested in collaboration are welcome to get in touch.</p>
+    </div>
+    <div>
+      <h2>Data</h2>
+      <p>All analyses use publicly released datasets, credited to their authors on the <a href="programme.html#data">programme page</a>. No raw data are redistributed on this site.</p>
+    </div>
+    <div>
+      <h2>Cite this site</h2>
+      <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
+      <p>Last updated 10 December 2026.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

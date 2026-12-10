@@ -30,6 +30,7 @@
 <rect x="5" y="19" width="2" height="4"/><rect x="15" y="19" width="2" height="4"/><rect x="16" y="19" width="2" height="4"/><rect x="24" y="19" width="2" height="4"/></g></svg><span class="brand-name">Pavone Lab</span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
+      <a href="species-memory.html">Key finding</a>
       <a href="programme.html">Programme</a>
       <a href="studies.html">Studies</a>
       <a href="findings.html" aria-current="page">Findings</a>
@@ -46,8 +47,30 @@
   <header class="page-head">
     <p class="kicker">Findings</p>
     <h1>What the data show so far</h1>
-    <p class="lede">One confirmed result, exploratory results and leads, and the observations that run across all studies. The confirmed result is about how signals travel through a nervous system; none of the results so far shows a computational advantage for biology.</p>
+    <p class="lede">Two confirmed results, exploratory results and leads, and the observations that run across all studies. The newest confirmed result is the first useful one: a memory of other human brains that saves a machine the data it would need to learn a new person. No result so far shows tissue computing better than artificial systems.</p>
   </header>
+
+  <div class="with-aside">
+    <div class="prose">
+      <h2 id="maps" style="margin-top:0">A memory of the species: maps from other people</h2>
+      <p>A map of how other people's brains respond lets a model read a new person with little or none of their own data, better than the strongest simple rival built from the same population. It was confirmed in four held-out tests, each opened once under a sealed criterion.</p>
+      <ul>
+        <li><strong>It works without any data from the new person.</strong> In 25 new people (ERP CORE), the map alone scored 0.756 AUC against 0.663 for the best population template (+0.094, 21 of 25). In 9 new SEEG patients it predicted which contacts respond to stimulation, beyond distance, with no pulses of their own (+0.018, 8 of 9).</li>
+        <li><strong>It became a working part.</strong> A kit that mixes the map with the person's own data, with every rule fixed on other people, beat the map alone, a fixed mix and a conventional classifier on a new response (faces against cars) in 25 new people. It is the first module accepted into the programme's system.</li>
+        <li><strong>It has clear limits.</strong> It belongs to a task, a laboratory and a recording method: it did not travel to other laboratories, to another response of the same people, or to surface grids.</li>
+      </ul>
+      <p><a href="species-memory.html">Full finding, figures, pre-registration ledger and per-person results</a>.</p>
+    </div>
+    <aside>
+      <p><b>Data.</b> Parmigiani et al. 2022 (SEEG); OpenNeuro ds003061; ERP CORE (Kappenman et al. 2021). 37 held-out people in all.</p>
+      <p><b>Details.</b> Studies <a href="studies.html#s30">30</a> to <a href="studies.html#s37">37</a>.</p>
+    </aside>
+  </div>
+
+  <figure>
+    <div class="panel"><a href="species-memory.html"><img src="assets/fig/maps-confirmed.svg" alt="Per-person gains in AUC from the population map in four held-out tests, mostly above zero." width="673" height="323"></a></div>
+    <figcaption><b>Population maps on people the model never saw.</b> Each dot is one held-out person or patient; white bars, mean and 95% interval over people. See the <a href="species-memory.html">key finding</a> page for details.</figcaption>
+  </figure>
 
   <div class="prose">
     <h2 id="worm">Pair-specific signal propagation in <i>C. elegans</i></h2>
@@ -117,7 +140,7 @@
 
     <h2 id="leads">Leads under test, December 2026</h2>
     <p><strong>A stimulation map in human organoids (exploratory).</strong> In FinalSpark recordings, an organoid answers stimulation of eight electrodes with a spatial pattern that a small classifier reads with 69% accuracy per episode (94% with four windows; chance 12.5%). Because the protocol always used the same order, the same accuracy is reached by counting time; under a randomised order in a second organoid, the pattern was not confirmed (<a href="studies.html#s27">studies 27</a> and <a href="studies.html#s28">28</a>).</p>
-    <p><strong>Maps from other people.</strong> A map learned from other individuals helps a new person with very little data: +0.046 AUC with 10 of their own EEG trials, and +0.012 for intracranial responses with no data of their own. Screening only; the held-out people have not been opened (<a href="studies.html#s25">study 25</a>).</p>
+    <p><strong>Maps from other people: now confirmed.</strong> The screening lead of study 25 was confirmed on held-out people and became the first accepted module; see <a href="#maps">above</a> and the <a href="species-memory.html">key finding</a>.</p>
   </div>
 
   <figure>
@@ -157,7 +180,7 @@
     <div>
       <h2>Cite this site</h2>
       <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
-      <p>Last updated 9 December 2026.</p>
+      <p>Last updated 10 December 2026.</p>
     </div>
   </div>
 </footer>
