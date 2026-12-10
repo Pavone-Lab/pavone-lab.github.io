@@ -33,7 +33,8 @@
       <a href="programme.html" aria-current="page">Programme</a>
       <a href="studies.html">Studies</a>
       <a href="findings.html">Findings</a>
-      <a href="proposed-study.html">Proposed study</a>
+      <a href="figures.html">Figures</a>
+      <a href="proposed-study.html">FinalSpark study</a>
       <a href="methods.html">Methods</a>
       <a href="about.html">About</a>
     </nav>
@@ -83,10 +84,20 @@
         <tr><td><span style="color:#b8ad00">■</span> Human EEG</td><td>15 participants</td><td>Local–global auditory paradigm</td><td>OpenNeuro ds005429, Rutiku, Fiscone, Massimini &amp; Sarasso 2024, <i>Eur J Neurosci</i> 59:842</td><td>CC0</td></tr>
         <tr><td>□ <i>Caenorhabditis elegans</i>, whole-brain activity</td><td>Whole-brain calcium imaging of identified neurons, 113 worms</td><td>Optogenetic stimulation of single neurons, about every 31 s</td><td>Randi, Sharma, Dvali &amp; Leifer 2023, <i>Nature</i> 623:406; traces from the authors' OSF repository (e2syt), imaging on DANDI:001075</td><td>CC-BY-4.0 (DANDI); OSF as released by the authors</td></tr>
         <tr><td>□ Grass rat (<i>Arvicanthis</i>) master clock</td><td>Chronic single-electrode multiunit recordings of the suprachiasmatic nucleus, 19 animals, with locomotion</td><td>Light–dark cycles and constant darkness</td><td>Caputo et al. 2025, <i>PNAS</i>, doi:10.1073/pnas.2424545122; data Zenodo 15315148</td><td>CC-BY-NC-ND-4.0 (derived results only)</td></tr>
+        <tr><td><span style="color:var(--finalspark)">■</span> Human brain organoids, stimulated</td><td>Two forebrain organoids on the FinalSpark Neuroplatform (FS369, 21 days; FS437, 6 days), detected spikes and stimulus tables</td><td>Electrical stimulation, fixed and randomised orders</td><td>FinalSpark Neuroplatform (Jordan et al. 2024, <i>Front Artif Intell</i> 7:1376042); data shared by FinalSpark</td><td>Non-commercial research; not redistributed</td></tr>
+        <tr><td>□ <i>Caenorhabditis elegans</i>, <i>unc-31</i> mutants</td><td>Whole-brain calcium imaging, 18 worms (12 usable)</td><td>Optogenetic stimulation of single neurons</td><td>Randi, Sharma, Dvali &amp; Leifer 2023; traces from the authors' OSF repository (e2syt)</td><td>As released by the authors</td></tr>
+        <tr><td><span style="color:#b8ad00">■</span> Human EEG, oddball</td><td>13 participants</td><td>Auditory oddball (rare and frequent tones)</td><td>OpenNeuro ds003061</td><td>CC0</td></tr>
+        <tr><td>□ Human intracranial EEG (SEEG)</td><td>36 patients, single-pulse electrical stimulation, contacts in standard brain coordinates</td><td>Single pulses</td><td>Parmigiani et al. 2022, OSF WSGZP</td><td>CC BY-NC-SA</td></tr>
+        <tr><td>□ Slime mould (<i>Physarum polycephalum</i>)</td><td>390 final networks on 30 food-source maps</td><td>Food sources at fixed positions</td><td>Sakiyev 2026, PhysarumAI dataset, Zenodo doi:10.5281/zenodo.18411398</td><td>CC-BY-4.0</td></tr>
         <tr><td><span style="color:#7fbf3f">■</span> Lettuce plants (<i>Lactuca sativa</i>)</td><td>Leaf–stem voltage, 3 recording systems of 8 channels, including no-plant and dark-kept controls</td><td>Programmed light: colours and intensities, hourly</td><td>Seitz, Pappert, Khanh &amp; Kaldenhoff 2026, <i>Agriculture</i> 16:2506; data Seitz 2026, Zenodo doi:10.5281/zenodo.23485724</td><td>CC-BY-4.0</td></tr>
       </tbody>
     </table>
   </div>
+  <figure>
+    <div class="panel"><img src="assets/fig/firing-signatures.svg" alt="Four dot plots, one dot per recording, comparing human organoids, mouse organoids and spontaneous and stimulated rat cultures. Firing rate per electrode spans from about 0.005 to 10 Hz with the lowest median in spontaneous rat cultures; irregularity medians near 1.2 to 2.9; bursts per minute medians from about 4 to 23; percentage of spikes in bursts medians from about 26 to 73." width="634" height="458" loading="lazy"></div>
+    <figcaption><b>Each source has its own firing signature.</b> Firing descriptors of every catalogued recording (human organoid 24, mouse organoid 14, spontaneous rat culture 129, stimulated rat culture 30); bar = median. This is why the programme fits one digital twin per source, never one for all. Data: DANDI:001603, 002020 and 001611.</figcaption>
+  </figure>
+
   <div class="table-wrap">
     <table>
       <caption>Connectomes analysed in studies 12, 16 and 17 (wiring diagrams, not activity recordings)</caption>
@@ -105,15 +116,16 @@
 
   <h2 id="status">Where the programme stands</h2>
   <div class="prose">
-    <p>Sixteen pre-registered studies, two exploratory studies and two pilot studies have been completed. Their results converge on five observations, each documented in the <a href="studies.html">study records</a>:</p>
+    <p>Twenty-seven studies and two pilot studies have been completed. Their results converge on six observations, each documented in the <a href="studies.html">study records</a>:</p>
     <ol>
       <li>Biological recordings carry real, measurable structure: a stimulated culture mixes and briefly remembers its input, a retina adapts slowly to stimulus energy (exploratory, one retina), and the human brain responds to rare auditory patterns.</li>
       <li>In every computational test so far, a classical method (an artificial reservoir, a conventional model or a simple statistic) performs as well or better. In few-example learning, adding more artificial reservoir helps more than adding any biological component.</li>
       <li>For change-point detection, simple multiscale statistics (AUC 0.674) remain ahead of every biological variant tested (between 0.50 and 0.54).</li>
       <li>Real wiring alone does not help. Five whole-animal connectomes used as reservoirs perform no better than a classical random reservoir, and never better than their own connections placed at random. A first extension beyond neurons, plant electrophysiology, found a plant-derived light response but no measurable sense of time.</li>
       <li>The first confirmed positive result is neuroscientific, not computational: in held-out <i>C. elegans</i> worms, each neuron pair has a small response of its own that the wiring diagram does not explain (study 17), an independent confirmation of Randi et al. 2023.</li>
+      <li>Stimulated human brain organoids (FinalSpark data, studies 26 to 29) respond to stimulation and carry a readable map of where they were stimulated, but under a randomised order the map was not confirmed, and as a processor the tissue did not beat conventional models. Only live, closed-loop experiments could change this verdict.</li>
     </ol>
-    <p>The most informative next step is data from human organoids that receive patterned stimulation and are recorded live over long periods. That is the design of the <a href="proposed-study.html">proposed study</a>.</p>
+    <p>The current lead is a different use of biology: maps learned from other individuals that help a new one with little data. Two candidates in humans (EEG and intracranial EEG, study 25) passed a screening on development data and await confirmation on held-out people.</p>
   </div>
 </div>
 </main>
@@ -131,7 +143,7 @@
     <div>
       <h2>Cite this site</h2>
       <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
-      <p>Last updated 8 December 2026.</p>
+      <p>Last updated 9 December 2026.</p>
     </div>
   </div>
 </footer>

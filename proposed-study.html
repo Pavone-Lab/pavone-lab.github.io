@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proposed study: stimulated human organoids — Pavone Lab</title>
-<meta name="description" content="Pre-specified design of the next Pavone Lab study, on human brain organoid recordings from the FinalSpark Neuroplatform, fixed before data access.">
+<title>FinalSpark study: stimulated human organoids — Pavone Lab</title>
+<meta name="description" content="Design and first results of the Pavone Lab study of human brain organoid recordings from the FinalSpark Neuroplatform; the design was fixed before data access.">
 <meta name="author" content="Lorenzo Pavone">
 <link rel="canonical" href="https://pavone-lab.github.io/proposed-study.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pavone Lab">
-<meta property="og:title" content="Proposed study: stimulated human organoids — Pavone Lab">
-<meta property="og:description" content="Pre-specified design of the next Pavone Lab study, on human brain organoid recordings from the FinalSpark Neuroplatform, fixed before data access.">
+<meta property="og:title" content="FinalSpark study: stimulated human organoids — Pavone Lab">
+<meta property="og:description" content="Design and first results of the Pavone Lab study of human brain organoid recordings from the FinalSpark Neuroplatform; the design was fixed before data access.">
 <meta property="og:url" content="https://pavone-lab.github.io/proposed-study.html">
 <meta property="og:image" content="https://pavone-lab.github.io/assets/fig/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,8 @@
       <a href="programme.html">Programme</a>
       <a href="studies.html">Studies</a>
       <a href="findings.html">Findings</a>
-      <a href="proposed-study.html" aria-current="page">Proposed study</a>
+      <a href="figures.html">Figures</a>
+      <a href="proposed-study.html" aria-current="page">FinalSpark study</a>
       <a href="methods.html">Methods</a>
       <a href="about.html">About</a>
     </nav>
@@ -43,13 +44,14 @@
 <main id="main">
 <div class="page">
   <header class="page-head">
-    <p class="kicker">Proposed study</p>
+    <p class="kicker">FinalSpark study</p>
     <h1>Stimulated human brain organoids as a computing substrate</h1>
-    <p class="lede">The programme's results point to one missing ingredient: human neural tissue recorded while it receives rich, patterned input. This page fixes the design of the study we will run on the FinalSpark Neuroplatform dataset, before we have seen any of the data.</p>
+    <p class="lede">The programme's results point to one missing ingredient: human neural tissue recorded while it receives rich, patterned input. This page fixed the design of the study on the FinalSpark Neuroplatform dataset before we had seen any of the data, and now also summarises what the first analyses found.</p>
   </header>
 
   <div class="callout">
-    <p><strong>Status: design stage, no data analysed.</strong> Access to the dataset has been requested from FinalSpark. It will be used under their licence for non-commercial research, with FinalSpark cited as the data source. No raw recordings or reconstructable portions of the dataset will be published on this site.</p>
+    <p><strong>Status, 9 December 2026: data received, development analyses reported.</strong> FinalSpark shared recordings of two organoids (FS369 and FS437) on 8 December for non-commercial research; they are cited as the data source. No raw recordings or reconstructable portions of the dataset are published on this site. The step-0 audits passed, and four studies on development data are reported in the <a href="studies.html#organoids">study records (studies 26 to 29)</a>. The held-out blocks have not been opened.</p>
+    <p><strong>In short.</strong> The tissue responds to stimulation (indirect evidence, without raw voltage). With a fixed stimulation order, a small classifier reads which electrode was stimulated (69% per episode, 94% with four windows, against 12.5% chance), but that cannot be separated from a clock. Under the randomised order of FS437 the map was not confirmed, two stimuli together give about 0.65 of their sum, and as a processor the tissue only copies its input with 30 to 36% error. The design below was followed, adapted to what the step-0 audits found (for example, splitting FS437 by days and dividing its test days into three sealed envelopes, one per question).</p>
   </div>
 
   <div class="with-aside">
@@ -73,6 +75,11 @@
       <p><b>Reference.</b> Jordan, F. D., Kutter, M., Comby, J.-M., Brozzi, F. &amp; Kurtys, E. (2024). Open and remotely accessible Neuroplatform for research in wetware computing. <i>Frontiers in Artificial Intelligence</i> 7:1376042. <a href="https://doi.org/10.3389/frai.2024.1376042">doi:10.3389/frai.2024.1376042</a></p>
     </aside>
   </div>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/finalspark-decoding.svg" alt="Dot plot of accuracy reading the stimulated site, with chance marks. FS369 fixed order 0.69 and 0.94 against chance 0.125 (exploratory). FS437 randomised order: 0.17 and 0.12 near chance after the train; 0.37 inside the train (exploratory); 0.12 and 0.22 in confirmation blocks." width="696" height="425" loading="lazy"></div>
+    <figcaption><b>First results: reading where an organoid was stimulated.</b> Filled dots are pre-registered tests, open dots exploratory; vertical marks show chance. Data: FinalSpark Neuroplatform. Details in <a href="studies.html#s27">studies 27</a> and <a href="studies.html#s28">28</a>.</figcaption>
+  </figure>
 
   <h2>Design</h2>
   <div class="table-wrap">
@@ -111,7 +118,7 @@
     <div>
       <h2>Cite this site</h2>
       <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
-      <p>Last updated 8 December 2026.</p>
+      <p>Last updated 9 December 2026.</p>
     </div>
   </div>
 </footer>

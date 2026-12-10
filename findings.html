@@ -33,7 +33,8 @@
       <a href="programme.html">Programme</a>
       <a href="studies.html">Studies</a>
       <a href="findings.html" aria-current="page">Findings</a>
-      <a href="proposed-study.html">Proposed study</a>
+      <a href="figures.html">Figures</a>
+      <a href="proposed-study.html">FinalSpark study</a>
       <a href="methods.html">Methods</a>
       <a href="about.html">About</a>
     </nav>
@@ -45,7 +46,7 @@
   <header class="page-head">
     <p class="kicker">Findings</p>
     <h1>What the data show so far</h1>
-    <p class="lede">One confirmed result, one exploratory result and the observations that run across all studies. The confirmed result is about how signals travel through a nervous system; none of the results so far shows a computational advantage for biology.</p>
+    <p class="lede">One confirmed result, exploratory results and leads, and the observations that run across all studies. The confirmed result is about how signals travel through a nervous system; none of the results so far shows a computational advantage for biology.</p>
   </header>
 
   <div class="prose">
@@ -114,6 +115,17 @@
     <p>A detector bank built from these cells, with and without the measured history, performs at the same level as one with randomised history: 0.535, 0.529 and 0.540 AUC, against 0.673 for multiscale statistics on the same 60 series. The most likely explanation is functional. Retinal adaptation exists to make the output <em>independent</em> of the prevailing contrast level, and it therefore removes precisely the kind of change a detector is asked to report.</p>
     <p>We think this is a useful negative result for biocomputing. A mechanism can be real, well characterised and biologically important, and still be the wrong primitive for a given computational task.</p>
 
+    <h2 id="leads">Leads under test, December 2026</h2>
+    <p><strong>A stimulation map in human organoids (exploratory).</strong> In FinalSpark recordings, an organoid answers stimulation of eight electrodes with a spatial pattern that a small classifier reads with 69% accuracy per episode (94% with four windows; chance 12.5%). Because the protocol always used the same order, the same accuracy is reached by counting time; under a randomised order in a second organoid, the pattern was not confirmed (<a href="studies.html#s27">studies 27</a> and <a href="studies.html#s28">28</a>).</p>
+    <p><strong>Maps from other people.</strong> A map learned from other individuals helps a new person with very little data: +0.046 AUC with 10 of their own EEG trials, and +0.012 for intracranial responses with no data of their own. Screening only; the held-out people have not been opened (<a href="studies.html#s25">study 25</a>).</p>
+  </div>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/maps-screening.svg" alt="Dot plot with 95% intervals of the gain from population maps: EEG 5 trials +0.023, EEG 10 trials +0.046, SEEG 0 pulses +0.012, SEEG 2 pulses +0.003." width="688" height="308" loading="lazy"></div>
+    <figcaption><b>Study 25: maps from other people, screening.</b> Gain in AUC over a simple rival with 95% intervals over people left out one at a time. Development data only.</figcaption>
+  </figure>
+
+  <div class="prose">
     <h2 id="cross-study">Observations across studies</h2>
     <ol>
       <li><strong>Biological structure is real.</strong> A stimulated culture mixes and briefly retains its input beyond what the input alone provides (study 4); cultures improve at separating hidden sources across sessions (study 6); the cortex of the human brain responds reliably to rare auditory patterns (study 9).</li>
@@ -125,6 +137,8 @@
       <li><strong>Living systems repeat themselves but forget fast.</strong> A stimulated culture gives each pattern its own, highly repeatable response, with no visible effect of its prior state; it fatigues over a session (study 18). A simulated spiking network forgets its input within tens of milliseconds whatever its neuron model (study 20).</li>
       <li><strong>Real clocks are hard to read.</strong> The master circadian clock of a rodent keeps its phase in the dark and switches on with movement, but as a readout of the time it does worse than the animal's own behaviour (study 19, exploratory).</li>
       <li><strong>A slow living sensor, not a clock.</strong> Lettuce plants respond to light in a way the equipment does not, and their response tracks intensity on average, but they show no detectable anticipation of dawn and no memory of the previous light (studies 13 to 15).</li>
+      <li><strong>Reputations do not survive real data.</strong> A real slime mould's networks are no more robust than a greedy one-line algorithm of the same cost (study 22), and a retina's measured receptive fields add nothing in the natural movie it evolved for (study 21).</li>
+      <li><strong>Living tissue is not yet a processor.</strong> Stimulated human organoids respond and carry a map of where they were touched, but in recorded data they only pass their input on, with noise; logic, memory and randomness are all better served by conventional means (studies 26 to 29).</li>
     </ol>
   </div>
 </div>
@@ -143,7 +157,7 @@
     <div>
       <h2>Cite this site</h2>
       <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
-      <p>Last updated 8 December 2026.</p>
+      <p>Last updated 9 December 2026.</p>
     </div>
   </div>
 </footer>

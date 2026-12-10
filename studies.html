@@ -33,7 +33,8 @@
       <a href="programme.html">Programme</a>
       <a href="studies.html" aria-current="page">Studies</a>
       <a href="findings.html">Findings</a>
-      <a href="proposed-study.html">Proposed study</a>
+      <a href="figures.html">Figures</a>
+      <a href="proposed-study.html">FinalSpark study</a>
       <a href="methods.html">Methods</a>
       <a href="about.html">About</a>
     </nav>
@@ -44,7 +45,7 @@
 <div class="page">
   <header class="page-head">
     <p class="kicker">Study records</p>
-    <h1>Sixteen pre-registered studies, two exploratory studies and two pilots</h1>
+    <h1>Twenty-seven study records and two pilots</h1>
     <p class="lede">Each record states the question, the data, what was compared, the criterion fixed before any result was inspected, the result and the verdict. Intervals are 95% bootstrap confidence intervals over the independent unit (culture, retina, session or participant) unless stated otherwise.</p>
   </header>
 
@@ -69,8 +70,17 @@
         <tr><td><a href="#s16">16</a></td><td>Knowing which neuron was stimulated, can we predict which others respond in an unseen worm?</td><td><i>C. elegans</i>, whole-brain activity</td><td><span class="v v-pass">Pass</span>; wiring diagram helps little</td></tr>
         <tr><td><a href="#s17">17</a></td><td>Does each neuron pair have its own response, beyond spontaneous activity and each neuron's general behaviour?</td><td><i>C. elegans</i>, whole-brain activity</td><td><span class="v v-fail">Fail</span> at first confirmation; <span class="v v-pass">Pass</span> in held-out worms</td></tr>
         <tr><td><a href="#s18">18</a></td><td>Does a stimulated culture repeat its response, and does its prior state change it?</td><td>Rat cultures, stimulated</td><td><span class="v v-pass">Pass</span> (repeats); <span class="v v-fail">Fail</span> (state effect)</td></tr>
-        <tr><td><a href="#s19">19</a></td><td>Does the master circadian clock keep time in darkness, and can its activity tell the time?</td><td>Grass rat clock (SCN)</td><td><span class="v v-inc">Exploratory</span></td></tr>
+        <tr><td><a href="#s19">19</a></td><td>Does the master circadian clock keep time in darkness, and can its activity tell the time?</td><td>Grass rat clock (SCN)</td><td><span class="v v-inc">Exploratory</span>; held-out test <span class="v v-inc">Inconclusive</span></td></tr>
         <tr><td><a href="#s20">20</a></td><td>Do more realistic neuron models change a spiking network's dynamics and memory?</td><td>Simulation</td><td><span class="v v-inc">Exploratory</span>; memory far below a classical reservoir</td></tr>
+        <tr><td><a href="#s21">21</a></td><td>Does the measured retina help in a natural movie, with its real receptive fields in place?</td><td>Marmoset retina, natural movie</td><td><span class="v v-fail">Fail</span></td></tr>
+        <tr><td><a href="#s22">22</a></td><td>Do a real slime mould's networks beat classical networks of the same cost?</td><td><i>Physarum</i> networks</td><td><span class="v v-fail">Fail</span>; no advantage, confirmed on held-out maps</td></tr>
+        <tr><td><a href="#s23">23</a></td><td>Does a worm circuit's real wiring learn a control task better than rewired copies?</td><td><i>C. elegans</i> circuit, simulation</td><td><span class="v v-inc">Not distinguished</span></td></tr>
+        <tr><td><a href="#s24">24</a></td><td>Does memory of normal worms help predict mutant worms?</td><td><i>C. elegans</i> <i>unc-31</i> mutants</td><td><span class="v v-inc">Inconclusive</span></td></tr>
+        <tr><td><a href="#s25">25</a></td><td>Do maps from other people help a new person with little data?</td><td>Human EEG and SEEG</td><td><span class="v v-pass">Pass</span> (screening; test not opened)</td></tr>
+        <tr><td><a href="#s26">26</a></td><td>Does an organoid respond to stimulation, scale with dose, keep time?</td><td>Human organoid FS369 (FinalSpark)</td><td><span class="v v-pass">Pass</span> (response, indirect); <span class="v v-inc">Not distinguished</span> (dose, time)</td></tr>
+        <tr><td><a href="#s27">27</a></td><td>Can the stimulation site be read from the organoid's response?</td><td>Human organoid FS369 (FinalSpark)</td><td><span class="v v-inc">Exploratory</span>; inseparable from a clock</td></tr>
+        <tr><td><a href="#s28">28</a></td><td>Does the map hold under a randomised order, and do stimulus pairs interact?</td><td>Human organoid FS437 (FinalSpark)</td><td><span class="v v-inc">Not confirmed</span></td></tr>
+        <tr><td><a href="#s29">29</a></td><td>Is there a tissue fingerprint, and does the organoid work as a processor?</td><td>Human organoid FS437 (FinalSpark)</td><td><span class="v v-fail">Fail</span></td></tr>
         <tr><td><a href="#p1">P1</a></td><td>Do retinal adaptation parameters reduce false alarms in monitoring?</td><td>Marmoset retina</td><td><span class="v v-fail">Fail</span></td></tr>
         <tr><td><a href="#p2">P2</a></td><td>Can a retina teach a vision model robustness to lighting?</td><td>Marmoset retina</td><td><span class="v v-not">Not run</span> (method check failed)</td></tr>
       </tbody>
@@ -295,9 +305,14 @@
       <dt>Comparison</dt><dd>(a) Each session against the average of the others, after removing slow trends, against shuffled sessions. (b) Pattern-and-history model with and without pre-stimulus activity, and with that activity shuffled; artificial reservoir, conventional network and average response. (c) The twin, an uncoupled twin, a linear rule and the average response, each with and without a single volume adjustment.</dd>
       <dt>Criterion</dt><dd>Fixed before inspection. The method check passed: a history effect of 10% of the residual variance was detected 8 times in 10, one of 2% never.</dd>
       <dt>Result</dt><dd>(a) Median similarity per culture 0.50 to 0.96, against 0.15 to 0.17 for shuffled sessions; the other sessions explain 80% of the variance, 9 of 9 cultures. (b) Adding pre-stimulus activity makes prediction 3% worse (−0.011, −0.020 to −0.003) and ties with its shuffled version. (c) The volume adjustment cuts the twin's level error from 76% to 13.5%, but every comparator also overshot, down to the average response (81%), because the culture responds less over a session. With the adjustment, the twin ties every comparator.</dd>
-      <dt>Verdict</dt><dd><span class="v v-pass">Pass</span> for repeatability; <span class="v v-fail">Fail</span> for a state effect; the study 3 verdict stands. Over minutes, the stimulated culture behaves like a fixed filter that fatigues: each pattern has its own response and repeats it.</dd>
+      <dt>Verdict</dt><dd><span class="v v-pass">Pass</span> for repeatability; <span class="v v-fail">Fail</span> for a state effect; the study 3 verdict stands. Over minutes, the stimulated culture behaves like a fixed filter that fatigues: each pattern has its own response and repeats it. A later spatial check, where activity before a pulse was used to predict where the culture responds, did not help either (−0.00007, −0.00033 to +0.00015).</dd>
     </dl>
   </article>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/culture-repeats.jpg" alt="Left: spike counts after each of about 155 stimuli in ten sessions of one culture on a log scale; the ten pale traces overlap almost exactly, with sharp peaks at the same stimuli. Right: per culture, similarity with the other sessions between 0.50 and 0.96, all far above the shuffled level near 0.15." width="720" height="372" loading="lazy"></div>
+    <figcaption><b>Study 18: a stimulated culture repeats itself.</b> Left: the response to the same stimulus sequence in the ten sessions of one culture. Right: median similarity of each session with the culture's other sessions, after removing slow trends, against the 95th percentile with shuffled sessions; 9 cultures, 85 sessions, development data. Data: DANDI:001611 (Mayama et al. 2026).</figcaption>
+  </figure>
 
   <article class="study" id="s19">
     <div class="study-head"><span class="study-id">Study 19</span><h3>The master clock in the dark</h3></div>
@@ -307,8 +322,14 @@
       <dt>Comparison</dt><dd>Phase in darkness against the phase under light (exact permutation across animals); activity after movement onset against quiet control moments; time-of-day readout from SCN activity, from locomotion and from both, leaving one animal out (chance error 6 hours).</dd>
       <dt>Result</dt><dd>In constant darkness the rhythm stays within 3 hours of its phase under light in 6 of 8 animals (median 0.75 h; p = 0.036 for the median, 0.071 for the count). When the animal starts moving, SCN activity rises within 10 seconds and stays elevated for about 15 minutes (11 of 13 animals; the opposite sign in the 2 animals of an older recording system). Median error telling the time with light: SCN activity 4.2 h, locomotion 3.8 h, both 3.5 h.</dd>
       <dt>Verdict</dt><dd><span class="v v-inc">Exploratory</span>. A real clock with moderate evidence, read through a noisy electrode that is mixed with behaviour: as a clock to read, it does worse than watching the animal move. An amplitude test in the original plan could never reject (it is unaffected by the time shifts used as its control) and was dropped; the phase test is reported instead.</dd>
+      <dt>Held-out test</dt><dd>Opened once on 8 December. Only 2 of the 4 held-out animals had constant darkness. An external reviewer found the first criterion circular (it reused development animals), and it was changed before opening. Phase difference in darkness: 0.82 h in one animal (repeating development) and 9.34 h in the other, which had only 1.5 cycles of darkness; p = 0.21: <span class="v v-inc">Inconclusive</span>. The rise in activity at movement onset was positive in 3 of 3 new animals. Read live, adding the electrode to locomotion does not improve telling the time (+0.17 h, −0.53 to +0.74; 11 of 15 animals). No untouched data remain in this dataset.</dd>
     </dl>
   </article>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/scn-actogram.jpg" alt="Double-plotted actogram of nine days of SCN activity in one animal. Bright bands of high activity recur at the same time each day under light–dark cycles, aligned with the yellow lights-on bars, and continue at a similar phase on the final day in constant darkness. Grey blocks mark missing data." width="720" height="600" loading="lazy"></div>
+    <figcaption><b>Study 19: the master clock in the dark.</b> Multiunit activity of the suprachiasmatic nucleus in one grass rat (the clearest of 16 development recordings), normalised within each day and double-plotted; yellow bars mark lights on, grey marks missing data. The daily band keeps its place when the lights stay off. Exploratory. Data: Caputo et al. 2025 (CC-BY-NC-ND); only derived activity is shown.</figcaption>
+  </figure>
 
   <article class="study" id="s20">
     <div class="study-head"><span class="study-id">Study 20</span><h3>Simple versus realistic neurons in a spiking network</h3></div>
@@ -318,6 +339,135 @@
       <dt>Comparison</dt><dd>The same network with simple neurons; four dynamics descriptors (regularity, bursting, synchrony, rate); memory capacity against a classical artificial reservoir.</dd>
       <dt>Result</dt><dd>Adapting neurons change 3 of 4 descriptors (more regular, less bursty, less synchronous); Hodgkin–Huxley 2 of 4; the adaptive model without adaptation 1 of 4. Memory capacity (maximum 15): simple 0.12, adapting 0.35, Hodgkin–Huxley 0.39, classical reservoir 12.4. Reading only the neurons that receive the input: 0.12 to 0.27. The signal enters but is forgotten within about 20 ms; the adaptation trace lives in a slow internal variable (0.82 when read directly), not in the spikes.</dd>
       <dt>Verdict</dt><dd><span class="v v-inc">Exploratory</span>. The neuron model matters for dynamics, not for memory. An external review found the comparison unbalanced (noisy input identical for all neurons, against clean and varied input for the reservoir); a balanced design has not been run.</dd>
+    </dl>
+  </article>
+
+  <h2 id="dec9">New studies, 8 and 9 December 2026</h2>
+  <p class="prose">Studies 21 to 25 close or extend earlier lines with new public data. Studies 26 to 29 are the first analyses of stimulated human brain organoids, with data shared by FinalSpark for non-commercial research (see the <a href="proposed-study.html">FinalSpark study</a> page). All organoid results below come from development data; the held-out blocks remain unopened.</p>
+
+  <article class="study" id="s21">
+    <div class="study-head"><span class="study-id">Study 21</span><h3>The retina on its own ground: a natural movie with real eye movements</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Proposed by an external reviewer after study 10. Does the measured marmoset retina help predict or detect events in the scene it evolved for? (a) Each cell responding to the mean light of its patch; (b) each cell keeping its measured spatial receptive field, at its true place on the screen.</dd>
+      <dt>Data</dt><dd>Sridhar et al. 2025: the naturalistic movie shown to the retina (14,544 frames, downloaded again and checked against the original series) with the recorded gaze positions; 100 cells from the two development retinas. First gaze table: 32 development and 33 validation segments of 47 s. Second gaze table (40 segments): held out, not opened.</dd>
+      <dt>Comparison</dt><dd>Measured receptive fields against the same fields with their pixels shuffled, and against textbook centre and centre–surround fields of the same size and sign. Standard rivals: a linear rule, an artificial reservoir, a small conventional network and a random twin. Four tasks: light 5 and 20 frames ahead, eye-movement detection, and local contrast 5 frames ahead.</dd>
+      <dt>Criterion</dt><dd>Fixed before the code. Pass if, in at least one task, the measured shape beats both the shuffled and the best textbook field, and also the best standard rival (98.75% intervals, corrected for four tasks). The method check passed: an oracle with the measured mosaic beat the shuffled control by +0.195 (+0.139 to +0.248).</dd>
+      <dt>Result</dt><dd>(a) With mean light only, the best weight for the retina chosen on development data was zero in all three tasks, and the retina alone was worse than the baseline in 33 of 33, 33 of 33 and 31 of 33 validation segments. (b) The receptive fields have a small centre (median radius 1.2 checkerboard squares) and almost no opposing surround (43 of 338 cells). The measured shape ties with the shuffled and textbook fields in all four tasks, loses to the best standard rival in three (for example, light 5 frames ahead: error 1.192 against 0.457 for the linear rule) and ties in the fourth.</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span>. The retina line is archived. With the receptive fields that this checkerboard can resolve, the measured spatial structure adds nothing a textbook field or a standard model does not provide.</dd>
+    </dl>
+  </article>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/retina-movie.jpg" alt="Six greyscale scenes from the naturalistic movie, each the patch of screen the retina saw at one moment, with about a hundred small blue and orange dots clustered near the centre marking the receptive-field centres of ON and OFF cells." width="720" height="406" loading="lazy"></div>
+    <figcaption><b>Study 21: what the retina was watching.</b> Six moments of the naturalistic movie, each cut to the patch of screen the retina saw under the recorded gaze, with the receptive-field centres of the 100 cells used in the study (blue ON, orange OFF). The cells cover a small region of the scene, as in the eye. Movie: <i>Tears of Steel</i> (Blender Foundation, CC-BY 3.0), as distributed with the dataset of Sridhar et al. 2025 (CC-BY-4.0). Scenes without close-ups of faces were chosen.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/retina-spatial.svg" alt="Top: receptive fields of three cells as 15 by 15 heatmaps, each a single bright square with little surround; their shuffled versions are scattered squares; textbook centre and centre-surround fields are smooth spots. Top right: the 100 cell centres over a movie frame. Bottom: four dot plots of validation scores. Light 5 frames ahead: measured 1.192, shuffled 1.092, textbook 1.207, local light 0.912, linear rule 0.457. Light 20 frames ahead: 1.463, 1.446, 1.555, 1.268, artificial reservoir 0.947. Eye movements AUC: 0.569, 0.555, 0.565, 0.545, small network 0.627. Contrast 5 frames ahead: 1.699, 1.753, 1.690, 1.835, small network 1.639." width="710" height="526" loading="lazy"></div>
+    <figcaption><b>Study 21: measured shape against shuffled and textbook fields.</b> Top: receptive fields of three example cells and their controls, and the 100 cells in place. Bottom: mean score over 33 validation segments; for error, lower is better. The textbook field and the rival shown in each task are the ones selected on development data. Held-out test not opened.</figcaption>
+  </figure>
+
+  <article class="study" id="s22">
+    <div class="study-head"><span class="study-id">Study 22</span><h3>Networks built by a real slime mould</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>The slime mould <i>Physarum polycephalum</i> is often said to build transport networks that are both cheap and robust. (P1) Does a Physarum-style model predict which links the organism builds on a map it has not seen? (P2) Do the organism's real networks withstand cuts better than classical networks of the same cost?</dd>
+      <dt>Data</dt><dd>Sakiyev 2026, PhysarumAI dataset (Zenodo 18411398, CC-BY-4.0): 390 final networks grown on 30 maps of 5 to 11 food sources, 10 to 18 repeats per map. Only final networks exist (no time course). Six maps drawn at random as a held-out test before any network was inspected.</dd>
+      <dt>Comparison</dt><dd>(P1) The model against link frequency alone, the best classical geometric graph and a conventional model on geometric features, with every "best of" choice nested inside leave-one-map-out validation. (P2) The organism's networks against a greedy engineer (shortest links first, up to the same total length) and random networks of the same cost, on the same maps.</dd>
+      <dt>Criterion</dt><dd>Fixed before any network was inspected. The method check passed after a first version was corrected without real data: a model whose positive case could not truly win was replaced (rule 13).</dd>
+      <dt>Result</dt><dd>(P1) Prediction error (Brier, 24 maps; lower is better): link frequency 0.245, best geometric graph (Delaunay) 0.214, conventional model 0.207, Physarum model 0.218. The model beats frequency, ties with Delaunay and loses to the conventional model. (P2) Fraction of links whose cut disconnects nothing: organism 0.817, greedy engineer 0.834, random 0.816 on development maps. On the six held-out maps the organism ties with the engineer (−0.014; −0.038 to +0.010), falls below random (−0.055; −0.116 to −0.005) and is less efficient than the engineer (−0.109). A quarter of the organism's networks were broken or left a food source unconnected.</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span> for P1 (its held-out maps remain unopened); no advantage for P2, confirmed on held-out maps. With real data, a one-line algorithm does as well or better. The well-known Tokyo rail result said "similar to the real network", not "better than an algorithm".</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s23">
+    <div class="study-head"><span class="study-id">Study 23</span><h3>A worm's locomotion circuit as a trainable network</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Does the real wiring of a small <i>C. elegans</i> circuit (the tap-withdrawal circuit used by Lechner, Hasani and colleagues in their worm-inspired control models: 11 neurons and 28 synapses, with the wiring taken from the connectome of White et al. 1986) learn a control task better than the same circuit rewired?</dd>
+      <dt>Data</dt><dd>Simulation of a published control benchmark; the circuit from the connectome; no recordings.</dd>
+      <dt>Comparison</dt><dd>The real circuit against 40 fair rewirings that keep each neuron type's number of connections, the synapse signs and every sensor-to-motor path; a fully connected network as the winnable case and a broken network as the adversarial one. Every wiring trained with the same seeds and tested on the same new starts.</dd>
+      <dt>Criterion</dt><dd>Fixed before running. A first design failed its own method check (the fully connected network could not be told apart from rewirings), so no result was taken from it. The revised check passed: fully connected 0.806 against a rewiring median of 0.341 (p = 0.024); broken network 0.021.</dd>
+      <dt>Result</dt><dd>Real circuit 0.371 against a rewiring median of 0.341: rank 17 of 41 (p = 0.42). Training luck dominates: across seeds the same circuit ranges from 0.02 to 0.995.</dd>
+      <dt>Verdict</dt><dd><span class="v v-inc">Not distinguished</span>. There is no sign that the real wiring helps; a small advantage cannot be excluded with this power. One machine only.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s24">
+    <div class="study-head"><span class="study-id">Study 24</span><h3>Does memory of other worms transfer to mutant worms?</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Follow-up to study 17. Does knowing how a neuron pair responded in normal worms help predict the same pair in <i>unc-31</i> mutants, which lack one form of neuromodulatory signalling, and so save stimuli of the new worm's own?</dd>
+      <dt>Data</dt><dd>Randi et al. 2023: <i>unc-31</i> recordings from the authors' OSF repository, never used before; 12 of 18 worms usable (34 to 53 valid stimuli each). Memory learned only from the 113 normal worms. The 12 mutants were the test, opened once.</dd>
+      <dt>Comparison</dt><dd>The same model with and without pair memory, each given 0, 5, 10 or 15 of the worm's own stimuli and scored on the same later stimuli; spontaneous activity subtracted. Memory with pairs shuffled as a control.</dd>
+      <dt>Criterion</dt><dd>Public before opening. Confirm if the gain is above zero (p &lt; 0.05); "smaller than in normal worms" if it is clearly below the normal-worm gain of 0.005; otherwise inconclusive. Power was stated in advance at about 40%. Reviewed externally before opening.</dd>
+      <dt>Result</dt><dd>Gain +0.0016 (95% interval −0.0028 to +0.0058), positive in 7 of 12 worms, p = 0.25, similar at every number of own stimuli. The correct pair memory beats shuffled memory in 200 of 200 shuffles: the pair information does reach the mutant, but not enough to beat a model that already knows each neuron's general response. Two machines gave identical values.</dd>
+      <dt>Verdict</dt><dd><span class="v v-inc">Inconclusive</span>. In the mutants, the memory helps less than a third as much as in normal worms, if at all. The mutant data are now used; the authors have been asked whether new recordings exist.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s25">
+    <div class="study-head"><span class="study-id">Study 25</span><h3>Population maps: help for a new person with little data</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Screening, two datasets in parallel. Does a map learned from other people (where in the brain a response appears) help a new person with very little data of their own, more than a simple rival?</dd>
+      <dt>Data</dt><dd>EEG: OpenNeuro ds003061 (CC0), 13 people in an auditory oddball task; 10 for development, 3 held out. Intracranial EEG (SEEG): Parmigiani et al. 2022 (OSF, CC BY-NC-SA), 36 patients with single-pulse stimulation; 27 for development, 9 held out.</dd>
+      <dt>Comparison</dt><dd>EEG: the person's own classifier with and without a map pooled from other people, against a textbook P300 template. SEEG: whether a contact responds to a pulse, predicted from other patients' responses near the same brain coordinates, against distance alone. Each person left out in turn; controls that shuffle channels or rotate coordinates.</dd>
+      <dt>Criterion</dt><dd>Screening threshold fixed before running, on development data only.</dd>
+      <dt>Result</dt><dd>EEG, 10 own trials: +0.046 AUC (+0.014 to +0.079), 7 of 9; 5 own trials: +0.023 (−0.008 to +0.051). SEEG, no own pulses: +0.012 (+0.007 to +0.018), 22 of 27 patients; 2 own pulses: +0.003 (+0.002 to +0.005). Both beat their shuffled or rotated controls.</dd>
+      <dt>Verdict</dt><dd><span class="v v-pass">Pass</span> (screening only). Two candidate maps in humans, small in SEEG. Caveats: cross-person transfer is known in brain–computer interfaces, the EEG rival is coarse, and the SEEG rotation control can be too similar to distance. Held-out sets not opened; confirmation is the next step.</dd>
+    </dl>
+  </article>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/maps-screening.svg" alt="Dot plot with 95% intervals of the gain in AUC from a population map. EEG 5 own trials +0.023 (−0.008 to 0.051); EEG 10 own trials +0.046 (0.014 to 0.079); SEEG 0 own pulses +0.012 (0.007 to 0.018); SEEG 2 own pulses +0.003 (0.002 to 0.005)." width="688" height="308" loading="lazy"></div>
+    <figcaption><b>Study 25: population maps, screening.</b> Gain from a map learned on other people over a simple rival, with 95% bootstrap intervals over people left out one at a time. Development data only.</figcaption>
+  </figure>
+
+  <h2 id="organoids">Stimulated human brain organoids (FinalSpark)</h2>
+  <p class="prose">Data: FinalSpark Neuroplatform recordings of two forebrain organoids, FS369 (21 days, 94.2 million detected spikes, 12,522 stimuli) and FS437 (6 days, 2.6 million spikes, 161,638 stimuli), shared by FinalSpark for non-commercial research and cited as the data source. Only detected spikes and stimulus tables were analysed; no recordings are shown here. Each study follows the same life cycle: an input audit, a criterion fixed before the responses are read, review of the criterion by a second AI system, and held-out blocks set aside before any analysis.</p>
+
+  <article class="study" id="s26">
+    <div class="study-head"><span class="study-id">Study 26</span><h3>Organoid FS369: does it respond, scale with dose, keep time?</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>(O1) Does the tissue itself respond to stimulation, beyond the electrical artefact? (O2) Does the response grow with stimulus amplitude? (OT) Does activity 5 to 10 seconds after a pulse say how much time has passed?</dd>
+      <dt>Data</dt><dd>FS369. Input audit: a repeated amplitude sweep on several days, one later sweep held out; the amplifier is blanked for 1 ms after each pulse; and 4 to 6 seconds without any recording at every pause between series, which had created part of an early lead.</dd>
+      <dt>Comparison</dt><dd>Stimulus windows against stimulus-free windows of the same length; a pulse-locked mirror control; a trap that imitates an artefact only where there is activity; for OT, an empirical null from 200 false sessions.</dd>
+      <dt>Result</dt><dd>(O1) A tissue response in 9 of 9 comparisons, indirect because raw voltage was not available. (O2) The response saturates; no dose relation is distinguished. (OT) Not distinguished: between days 0 of 9 (AUC 0.518), within a day 2 of 9 (AUC 0.533). The test detects only time losses of about 30 to 50% or more.</dd>
+      <dt>Verdict</dt><dd><span class="v v-pass">Pass</span> for O1 (indirect); <span class="v v-inc">Not distinguished</span> for O2 and OT.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s27">
+    <div class="study-head"><span class="study-id">Study 27</span><h3>Organoid FS369: a map of where it was stimulated</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Exploratory, developing tests first proposed in a parallel analysis. When eight electrodes are stimulated in turn, can a small classifier read from the response which one it was?</dd>
+      <dt>Data</dt><dd>FS369, block 12 (eight stimulation patterns, always in the same order), development portion; the final 20% held out.</dd>
+      <dt>Result</dt><dd>The organoid responds with a spatial map of the stimulation site: 69% correct per episode and 94% with four time windows, against 12.5% chance, in 2 of 3 tissues. As a "verifier" of what was sent, AUC rises from 0.50 to 0.74. But because the order never changed, a model that simply counts time reaches 100%, and a drift model 66%: the map cannot be separated from a clock.</dd>
+      <dt>Verdict</dt><dd><span class="v v-inc">Exploratory</span>. The most promising organoid lead, which needed a randomised stimulation order to test (study 28).</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s28">
+    <div class="study-head"><span class="study-id">Study 28</span><h3>Organoid FS437: the map under a randomised order</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>FS437 was stimulated in an almost random order. (Line 1) Does activity after a stimulus train still say where it was delivered, beyond a clock and the previous site? (Line 1b) Does a lead found inside the train repeat in new blocks? (Line 2) Do two stimuli together produce a response specific to the pair, beyond sum, saturation or a common rule?</dd>
+      <dt>Data</dt><dd>FS437. Input audit passed: split by days; tissues 1 and 2 active; minimum detectable effect about 0.3 extra events per stimulus. The test days were divided into three sealed envelopes, one per question, before any was used.</dd>
+      <dt>Comparison</dt><dd>Balanced accuracy against chance, label rotation that keeps slow drift, clock models, the previous site, and a hard baseline that combines them; for line 2, the best of sum, scaled sum, maximum and a common nonlinear rule, against simulations without interaction.</dd>
+      <dt>Result</dt><dd>(Line 1) After the train there is almost no response: 0.167 (chance 0.200) and 0.124 (chance 0.143). Exploratory, chosen after seeing the data: inside the train, 2 to 9 ms after each pulse, 0.372 against 0.143, +0.13 (+0.09 to +0.18) over the hard baseline. (Line 1b) The chosen tissue was almost silent (0.125, chance); a block with two-pulse trains reached 0.222 against 0.167, beating the clocks but adding only +0.010 over the hard baseline, short of the +0.03 fixed in advance. (Line 2) Two stimuli together give about 0.65 of the sum of their parts; a pair-specific response passes only if the 2 to 5 ms window is included (0.386 against 0.169), not without it (0.199 against 0.229).</dd>
+      <dt>Verdict</dt><dd><span class="v v-inc">Not confirmed</span> for all three lines. None of the three envelopes was opened.</dd>
+    </dl>
+  </article>
+
+  <figure>
+    <div class="panel"><img src="assets/fig/finalspark-decoding.svg" alt="Dot plot of accuracy reading the stimulated site, with chance marks. FS369 block 12 per episode 0.69 and four windows 0.94, chance 0.125, exploratory. FS437 after the train 0.17 (chance 0.20) and 0.12 (chance 0.14); inside the train 0.37 (chance 0.14, exploratory); confirmation blocks 0.12 (chance 0.12) and 0.22 (chance 0.17)." width="696" height="425" loading="lazy"></div>
+    <figcaption><b>Studies 27 and 28: reading where an organoid was stimulated.</b> Filled dots are pre-registered tests, open dots exploratory analyses; vertical marks show chance. The high readouts of FS369 come from a fixed stimulation order; under the randomised order of FS437, no pre-registered test rose clearly above chance and above the hard baseline. Data: FinalSpark Neuroplatform.</figcaption>
+  </figure>
+
+  <article class="study" id="s29">
+    <div class="study-head"><span class="study-id">Study 29</span><h3>Organoid FS437: a fingerprint, and use as a processor</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>(a) Is the stimulation map stable and specific to each tissue, enough to recognise the tissue from 20 stimuli or to predict new combinations? (b) Used as a processor for an AI system, does the organoid solve logical tasks on new patterns, add information to the input, or serve as a source of randomness?</dd>
+      <dt>Data</dt><dd>FS437 development blocks, using the stimuli already recorded (there was no live access to the platform). Envelopes intact.</dd>
+      <dt>Comparison</dt><dd>(a) The evoked fingerprint against the tissue's spontaneous activity. (b) The raw input, a conventional network on the input, and an artificial reservoir with the same noise; a positive control for every test. An externally proposed "processor" analysis was audited against a random signal with the same autocorrelation.</dd>
+      <dt>Result</dt><dd>(a) Map within the same tissue 0.235 against 0.042 across tissues, but only 3 of 7 above the null. Recognising the tissue: 0.93, 0.77 and 0.41 (chance 0.33 for three tissues), with spontaneous activity matching or beating it in 2 of 3. New combinations were not predicted (R² −0.14 to +0.10); the signal sits almost entirely on the stimulated electrode. (b) The tissue only copies the stimulus, like a cable that fails 30 to 36% of the time (0.64 and 0.71; 0.49 in a silent tissue). AND, XOR and parity stay at chance; a network on the raw input reaches 1.00; adding the tissue to the input never helps. As a randomness source it gives 0.48 bits per second. The audited "processor" reproduced, but its gain came from reading the same response 10 ms earlier; the random signal also "improved" it by 4.5 to 11.4%.</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span>. In these recordings the organoid does nothing a conventional model does not do better. Only live, closed-loop experiments could change this.</dd>
     </dl>
   </article>
 
@@ -358,7 +508,7 @@
     <div>
       <h2>Cite this site</h2>
       <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
-      <p>Last updated 8 December 2026.</p>
+      <p>Last updated 9 December 2026.</p>
     </div>
   </div>
 </footer>
