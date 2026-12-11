@@ -92,6 +92,9 @@
         <tr><td><a href="#s37">37</a></td><td>Does the species-memory kit work on a new response in 25 new people?</td><td>Human EEG (ERP CORE N170)</td><td><span class="v v-pass">Pass</span>; first module accepted</td></tr>
         <tr><td><a href="#s38">38</a></td><td>Can human neurons be copied into a single living network?</td><td>Organoids (DANDI, FinalSpark)</td><td><span class="v v-pass">Pass</span> (copies); <span class="v v-fail">Fail</span> (network)</td></tr>
         <tr><td><a href="#s39">39</a></td><td>Can a twin predict where a stimulus spreads in an organoid?</td><td>Human organoid FS437 (FinalSpark)</td><td><span class="v v-fail">Fail</span>; <span class="v v-inc">Not confirmed</span> on held-out day</td></tr>
+        <tr><td><a href="#s40">40</a></td><td>Does the species-memory kit beat conventional transfer learning given the same data?</td><td>Human EEG (ERP CORE N170)</td><td><span class="v v-fail">Not superior</span> (exploratory; spent data)</td></tr>
+        <tr><td><a href="#s41">41</a></td><td>Does a model of the ear, fitted to auditory-nerve recordings, help a speech recogniser in noise?</td><td>Cat auditory nerve model; Speech Commands</td><td><span class="v v-fail">Fail</span> (development gate)</td></tr>
+        <tr><td><a href="#s42">42</a></td><td>Does the cochlear filter alone, without the synapse, beat simple front-ends on new speakers?</td><td>Cat auditory nerve model; Speech Commands</td><td><span class="v v-inc">Inconclusive</span> (fresh speakers)</td></tr>
         <tr><td><a href="#p1">P1</a></td><td>Do retinal adaptation parameters reduce false alarms in monitoring?</td><td>Marmoset retina</td><td><span class="v v-fail">Fail</span></td></tr>
         <tr><td><a href="#p2">P2</a></td><td>Can a retina teach a vision model robustness to lighting?</td><td>Marmoset retina</td><td><span class="v v-not">Not run</span> (method check failed)</td></tr>
       </tbody>
@@ -598,6 +601,36 @@
     </dl>
   </article>
 
+  <article class="study" id="s40">
+    <div class="study-head"><span class="study-id">Study 40</span><h3>The species-memory kit against conventional transfer learning</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>An external audit (ChatGPT) asked the blocking question: the kit beat a classifier trained only on the new person, but does it beat a conventional model that receives exactly the same information (all trials of the 15 source people plus the person's own)?</dd>
+      <dt>Data</dt><dd>ERP CORE N170, 15 source people (first 80% of each recording, correcting a held-out rule the confirmed map had not followed) and 25 test people. Both groups were already spent, so the study is exploratory and confirms nothing.</dd>
+      <dt>Result</dt><dd>A linear discriminant retrained on all source trials plus the person's own, upweighted, scored at least as well as the kit at every amount of own data (10 own trials per class: +0.012, 95% CI −0.014 to +0.038, 15 of 25 people; no Wilcoxon p below 0.29). Ablations located the source of the gain: breaking the spatial correspondence between people (0.496) or the timing (0.524) removes it, a single person's map gives 0.620 instead of 0.738, and a rank-1 map (one scalp pattern times one time course) keeps all of it (0.736). The kit harmed 3 of 25 people; this was partly predictable before seeing labels (Spearman 0.48).</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Not superior</span>. Absence of superiority is not equivalence: the intervals are too wide to call them equal. The gain comes from using other people's data, which conventional transfer learning exploits just as well; no specifically biological advantage was found. The kit is reclassified as a conventional auxiliary tool, not a biological processor.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s41">
+    <div class="study-head"><span class="study-id">Study 41</span><h3>The ear as an input processor for speech in noise</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>Does the transformation of the inner ear and auditory nerve, in models fitted to recordings from cat auditory-nerve fibres (Tan and Carney 2003; synapse of Zhang et al. 2001), help a classifier trained on clean speech recognise spoken digits under noise and level changes it never saw, better than the best artificial front-ends with the same classifier?</dd>
+      <dt>Data</dt><dd>Speech Commands v0.02 (Warden 2018): 100 development speakers (1,360 recordings), 100 held-out speakers sealed, 20 used only as babble noise. Seven test conditions (white noise 10/5/0 dB, babble 10/5 dB, level −20/+20 dB). Rivals: log-mel, PCEN, MFCC, a gammatone control, a 300-unit echo state network and a chance control. Nested cross-validation by speaker. The criterion went through two external reviews (both "do not start yet", all changes applied) and was sealed before computing.</dd>
+      <dt>Result</dt><dd>Training with noise augmentation (primary): ear model 0.308 against PCEN 0.514 (difference −0.206, 95% CI −0.228 to −0.185; 4% of speakers favour the ear). A first run had a sampling defect of ours (one value per millisecond of a phase-locked rate); the correction was sealed before rerunning and moved the ear from 0.257 to 0.308. The synapse's adaptation was the part that hurt most (−0.23).</dd>
+      <dt>Verdict</dt><dd><span class="v v-fail">Fail</span> at the development gate; the held-out speakers stay unopened.</dd>
+    </dl>
+  </article>
+
+  <article class="study" id="s42">
+    <div class="study-head"><span class="study-id">Study 42</span><h3>The cochlear filter alone, on new speakers</h3></div>
+    <dl class="record">
+      <dt>Question</dt><dd>In study 41, a secondary reading seen after the fact showed the cochlear filter without the synapse (energy per millisecond, cube-root compression) slightly above PCEN (+0.021). Does it hold on speakers never used before?</dd>
+      <dt>Data</dt><dd>100 fresh speakers (1,384 recordings) disjoint from development, the sealed held-out set and the noise speakers; models trained on the development speakers; one run. Criterion sealed and externally reviewed (rated high validity) before any feature was computed.</dd>
+      <dt>Result</dt><dd>Cochlear filter 0.554 against the best rival on the fresh speakers, log-mel, 0.550: difference +0.004 (95% CI −0.012 to +0.021), 48% of speakers in favour. Without noise augmentation it lost clearly (−0.067).</dd>
+      <dt>Verdict</dt><dd><span class="v v-inc">Inconclusive</span>. The development lead shrank to almost nothing on new data. The ear line is closed: neither the full model nor the cochlea alone gave a measurable advantage over a simple artificial front-end.</dd>
+    </dl>
+  </article>
+
   <h2>Pilot studies</h2>
   <p class="prose">Pilots are short tests designed to stop an idea early. They follow the same rule (protocol frozen before the code is run) but use smaller or synthetic data.</p>
 
@@ -635,7 +668,7 @@
     <div>
       <h2>Cite this site</h2>
       <p>Pavone, L. (2026). <i>Pavone Lab: research programme and study records.</i> https://pavone-lab.github.io/</p>
-      <p>Last updated 10 December 2026.</p>
+      <p>Last updated 11 December 2026.</p>
     </div>
   </div>
 </footer>
